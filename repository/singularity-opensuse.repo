@@ -1,6 +1,7 @@
 [singularity]
 name=Singularity desktop
 baseurl=https://singularityos-lab.github.io/packaging/opensuse
+        https://github.com/singularityos-lab/packaging/releases/download/opensuse
 enabled=1
 gpgcheck=1
 repo_gpgcheck=1
