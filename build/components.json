@@ -3,20 +3,22 @@
     "name": "singularity-system-core",
     "kind": "commands",
     "repo": "libsingularity",
-    "development": true
+    "development": true,
+    "commit": "f70b42b2b7a5a5b555fbf027f1339a8fd1ad61b7"
   },
   {
     "name": "iride",
     "kind": "commands",
     "repo": "iride",
-    "development": true
+    "development": true,
+    "commit": "6abf4d5c32e95fe507806e5a0da0488798bfce8f"
   },
   {
     "name": "singularity-toolkit",
     "kind": "toolkit",
     "repos": {
-      "sit": "",
-      "libsinty": ""
+      "sit": "2bc86a498be01594067e71c1675d7c6146b1ff27",
+      "libsinty": "62679f4ecb7dfab15eaf219160a8605f5b15f71c"
     },
     "packages": [
       [
@@ -40,12 +42,14 @@
   {
     "name": "singularity-loginui",
     "repo": "singularity-loginui",
-    "development": true
+    "development": true,
+    "commit": "3f5709de4a015887104f10eb8c2cd431bef0baac"
   },
   {
     "name": "labwc",
     "kind": "commands",
-    "repo": "labwc"
+    "repo": "labwc",
+    "commit": "ce34b1c850e4e571aae748133d2cbe59305fe988"
   },
   {
     "name": "singularity-shell",
@@ -90,7 +94,8 @@
         "output": "singularity-recorder",
         "install": "usr/bin/singularity-recorder"
       }
-    ]
+    ],
+    "commit": "2c01c0e625d8c252ada2249387fa49319702fc0e"
   },
   {
     "name": "singularity-session",
@@ -104,11 +109,13 @@
         "output": "singularity-session",
         "install": "usr/bin/singularity-session"
       }
-    ]
+    ],
+    "commit": "258b63600ce297a2a17fde4c771225b7a3856855"
   },
   {
     "name": "singularity-greeter",
-    "repo": "singularity-greeter"
+    "repo": "singularity-greeter",
+    "commit": "ba573d48c6f82dde9ffc2676f04c9cba7dd78459"
   },
   {
     "name": "singularity-themes",
@@ -116,11 +123,13 @@
     "options": [
       "-Diride=enabled",
       "-Dprerender=disabled"
-    ]
+    ],
+    "commit": "4635c44da7fdedaee15f895bb328e8d1fd3e263e"
   },
   {
     "name": "singularity-wallpapers",
-    "repo": "singularity-wallpapers"
+    "repo": "singularity-wallpapers",
+    "commit": "2e98d705d73fa7fb352c9daa1f3b0738e74bda72"
   },
   {
     "name": "xdg-desktop-portal-singularity",
@@ -139,7 +148,8 @@
         "output": "singularity-portal-consent"
       }
     ],
-    "folder_option": "foundation_binaries"
+    "folder_option": "foundation_binaries",
+    "commit": "af83fb3432abcd2ca1fd173e2eff1e17607694e6"
   },
   {
     "name": "singularity-polkit-agent",
@@ -155,7 +165,8 @@
         "output": "singularity-polkit-auth-helper",
         "option": "foundation_helper"
       }
-    ]
+    ],
+    "commit": "addb981d3c21127d1e1f729f474d83132df35e2b"
   },
   {
     "name": "singularity-keyring",
@@ -166,7 +177,8 @@
         "output": "singularity-keyring",
         "option": "foundation_binary"
       }
-    ]
+    ],
+    "commit": "af0fda5a925e8babd3a9ac9cedf70675f442ff10"
   },
   {
     "name": "singularity-accounts",
@@ -188,7 +200,8 @@
     "options": [
       "-Diride=enabled"
     ],
-    "folder_option": "foundation_binary_dir"
+    "folder_option": "foundation_binary_dir",
+    "commit": "821f54038a096713f5374a6536020d71c5fb5e2a"
   },
   {
     "name": "singularity-sharing",
@@ -199,7 +212,8 @@
         "output": "singularity-sharing",
         "option": "foundation_binary"
       }
-    ]
+    ],
+    "commit": "bb1d9ebb7648a8bd6fa1f4f72d1427636a967854"
   },
   {
     "name": "singularity-nearby",
@@ -210,7 +224,8 @@
         "output": "singularity-nearby",
         "option": "foundation_binary"
       }
-    ]
+    ],
+    "commit": "bd8bc22657f6d42e395e262499ea0b522158dada"
   },
   {
     "name": "singularity-files",
@@ -234,7 +249,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "2d5b59892c4d56a645282d80fa28c5c8c10442c7"
   },
   {
     "name": "singularity-edit",
@@ -253,7 +269,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "cd43ba808dbd53e598d480083b990c352ec7893d"
   },
   {
     "name": "singularity-leafs",
@@ -267,7 +284,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "804381e09c2d59f0c2bcba97e838f8d6a08f4180"
   },
   {
     "name": "singularity-store",
@@ -286,7 +304,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "d4b3c3360a1bd854fca9917f2be0d4870549a021"
   },
   {
     "name": "singularity-monitor",
@@ -305,7 +324,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "610aaf7e506c501f20b605854f0f6054562f09ab"
   },
   {
     "name": "singularity-disks",
@@ -319,7 +339,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "6cef40cbfd92f29d76665fc457a0c852a45779fb"
   },
   {
     "name": "singularity-help",
@@ -333,7 +354,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "44dc13ddca3c46780208ef7937721fe8c0865561"
   },
   {
     "name": "singularity-calculator",
@@ -347,7 +369,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "d2bfee6b4e1cfb8e94696c3e89295c114c1e109e"
   },
   {
     "name": "singularity-clock",
@@ -366,7 +389,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "c811c2ff9bcbcc8134e28294f0d82fb7c21dc602"
   },
   {
     "name": "singularity-photos",
@@ -395,7 +419,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "2c378e387276eb030b2a50fd2ffa27c20833f670"
   },
   {
     "name": "singularity-videos",
@@ -414,7 +439,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "404c05db36e1d33310d195e6b5c8b3ac199ccf02"
   },
   {
     "name": "singularity-music",
@@ -433,7 +459,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "087026f1ee776b451e8bac20be0e229a5bc4fe9a"
   },
   {
     "name": "singularity-calendar",
@@ -457,7 +484,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "cd32ca240a2db7e0bf255f59bed27e856322c68f"
   },
   {
     "name": "singularity-browser",
@@ -476,7 +504,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "3de213d292b69ff3b22a54db57612724ad47728a"
   },
   {
     "name": "singularity-weather",
@@ -495,7 +524,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "a146fbe8c9ce3150f90edc436725c5e100792872"
   },
   {
     "name": "singularity-characters",
@@ -514,7 +544,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "e27d54f34d982d0ed34591ac736be5560e675abc"
   },
   {
     "name": "singularity-usage",
@@ -533,7 +564,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "2cb834f10650d03a18d9f08c83c0d640ec4a8e1d"
   },
   {
     "name": "singularity-fonts",
@@ -552,7 +584,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "1dfda448191e8c0a114545a4a63c73f2ae5ad9ed"
   },
   {
     "name": "singularity-logs",
@@ -571,7 +604,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "d569219d984831be1e3dc755f85a46d97b53b7d0"
   },
   {
     "name": "singularity-tour",
@@ -590,7 +624,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "f1a07ec4dc0d2629d8029d2d9d3cc0fa92bb76ec"
   },
   {
     "name": "singularity-contacts",
@@ -609,7 +644,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "8b2be7b0421d15536678dee1ca69c878231acdde"
   },
   {
     "name": "singularity-maps",
@@ -623,7 +659,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "f22622a3f52285b566a27c09d371809e927a4c0e"
   },
   {
     "name": "singularity-camera",
@@ -637,7 +674,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "0db926b0700789f1035c5281a50836fa9c4028cd"
   },
   {
     "name": "singularity-connections",
@@ -651,7 +689,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "54e195d9aa87ed00e916aa141d26f41a1022041f"
   },
   {
     "name": "singularity-scanner",
@@ -665,7 +704,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "2b0429ed69507c81f587377e9368dde318b04e74"
   },
   {
     "name": "singularity-passwords",
@@ -679,7 +719,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "d45bde423f02d4d0a27a27829f4bec55f4f6cf23"
   },
   {
     "name": "singularity-lettere",
@@ -698,7 +739,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "2ff4c3decfbfdf24e1cd3f81226c68847c09873f"
   },
   {
     "name": "singularity-messages",
@@ -712,7 +754,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "0025b016f6a0d7ef1faf8b23a13179ea382a5ebe"
   },
   {
     "name": "singularity-backups",
@@ -742,7 +785,8 @@
     "options": [
       "-Diride=enabled"
     ],
-    "folder_option": "foundation_binaries"
+    "folder_option": "foundation_binaries",
+    "commit": "7c1824630389e75db77d7b8326f3f3cc4d1e271a"
   },
   {
     "name": "singularity-printers",
@@ -753,7 +797,8 @@
         "output": "singularity-printers",
         "option": "foundation_binary"
       }
-    ]
+    ],
+    "commit": "1a8e7810e8f01e9258e68d28c7e66b0ebc23d4c9"
   },
   {
     "name": "singularity-nearby-app",
@@ -764,7 +809,8 @@
         "output": "singularity-nearby-app",
         "option": "foundation_binary"
       }
-    ]
+    ],
+    "commit": "ad4e67ec85eedc74a926c46fb875aadec950c557"
   },
   {
     "name": "singularity-notes",
@@ -788,7 +834,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "30c5f55a3a48bc23f9eb75a441fa1bf266565dec"
   },
   {
     "name": "singularity-voice",
@@ -802,7 +849,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "dc3515f22356ffb3607c448b5b5cc9038d88e0e1"
   },
   {
     "name": "singularity-machines",
@@ -816,7 +864,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "82b1c824ce5347dbe5bb65e2a2f411d8746d0147"
   },
   {
     "name": "singularity-write",
@@ -835,7 +884,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "a984a57074a04b8a844de07e69c5f230f2875944"
   },
   {
     "name": "singularity-git",
@@ -854,7 +904,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "039aeebe6fd5dff2d31af9511171f53be8645d88"
   },
   {
     "name": "singularity-demo",
@@ -868,7 +919,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "e38bb27c1ac156d37793d0961ebb4c77d4d7d9be"
   },
   {
     "name": "singularity-spreadsheet",
@@ -887,7 +939,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "3a0b11f4c39c79a248a193ff2b8786b35b7f603c"
   },
   {
     "name": "singularity-radio",
@@ -906,7 +959,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "a30d7258724a0d9fe0d7cdcae062f9c8a7b407df"
   },
   {
     "name": "singularity-podcasts",
@@ -925,7 +979,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "5d5b66b76f0f60ca98689c16d7f0353ec0764a82"
   },
   {
     "name": "singularity-news",
@@ -944,7 +999,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "ab1bbc4a10e0d7d46bda268a60eb3e9e1e71c3db"
   },
   {
     "name": "singularity-fediverse",
@@ -968,7 +1024,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "76c51fc331372b56422787e3cf17edd04c5ccda4"
   },
   {
     "name": "singularity-colorpicker",
@@ -982,7 +1039,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "ea2ecb2907d5535464b0fe3085604925a90877f0"
   },
   {
     "name": "singularity-drivewriter",
@@ -996,7 +1054,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "8845bd96f46b28fdf51ef4d488248b9061161138"
   },
   {
     "name": "singularity-tasks",
@@ -1020,7 +1079,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "0e42bdc27a3876de6a79d3ae8904d67b26947992"
   },
   {
     "name": "singularity-translate",
@@ -1049,7 +1109,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "07ebd750b5d7137c86fc05ba9fc0c5d54eaf4f5d"
   },
   {
     "name": "singularity-authenticator",
@@ -1063,7 +1124,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "38e4a278ae7048550caaf5529032101efa58fae0"
   },
   {
     "name": "singularity-qrcodes",
@@ -1077,7 +1139,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "3058e4197afde96dde8cc238443fb9c037c7bc94"
   },
   {
     "name": "singularity-draw",
@@ -1091,7 +1154,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "6d58c26476cf7bebdad7f02fadcd3ce96335549b"
   },
   {
     "name": "singularity-slides",
@@ -1105,7 +1169,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "c316393e904fc63d307cb0c0ea399798a6f0a225"
   },
   {
     "name": "singularity-database",
@@ -1119,7 +1184,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "7106b1717422a827a93fa9be4817c5c00d8e8815"
   },
   {
     "name": "singularity-formula",
@@ -1133,7 +1199,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "98d364781c3d96618693d422f62b62c0c7baf872"
   },
   {
     "name": "singularity-reader",
@@ -1157,7 +1224,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "3172b4f091729899184fddcd6f3f5f4a48de9c94"
   },
   {
     "name": "singularity-publish",
@@ -1176,7 +1244,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "329788a3a003c53d63bf6e7582d6981eafd5549a"
   },
   {
     "name": "singularity-atelier",
@@ -1195,7 +1264,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "bcf0f526e0289de14b25f511f9e441007cf83231"
   },
   {
     "name": "singularity-vector",
@@ -1209,7 +1279,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "764b8e8452a0274236142c1b5e2732508a7e6071"
   },
   {
     "name": "singularity-montage",
@@ -1223,7 +1294,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "90c65d3b7be17124903778c2c1d63bc295409b9e"
   },
   {
     "name": "singularity-wave",
@@ -1237,7 +1309,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "3ece6f7c08f256f541f9889ee23aef007971692b"
   },
   {
     "name": "singularity-keyframe",
@@ -1266,7 +1339,8 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "8811c1311282a03727634df7c894c8fa6c71079a"
   },
   {
     "name": "singularity-phone",
@@ -1280,6 +1354,7 @@
     ],
     "options": [
       "-Diride=enabled"
-    ]
+    ],
+    "commit": "6ad14bcaba78a7836da240e67a7ae6770bc5f10c"
   }
 ]
