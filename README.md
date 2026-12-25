@@ -24,6 +24,14 @@ login screen gets the one of Singularity.
 
 All packages are for x86-64.
 
+On Vanilla OS the system is an image, so the desktop comes as one:
+
+```sh
+abroot rebase singularityos-lab/vanilla-singularity:main
+```
+
+`vanilla/Containerfile` adds the packages above to the image of Vanilla OS.
+
 `singularity-core` installs the desktop without applications. Each application has a
 package of its own, such as `singularity-write`.
 

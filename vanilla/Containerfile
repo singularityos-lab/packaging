@@ -1,0 +1,13 @@
+FROM ghcr.io/vanilla-os/gnome:latest
+
+ARG IMAGE=singularityos-lab/vanilla-singularity
+ENV DEBIAN_FRONTEND=noninteractive
+
+COPY repository/install.sh /install.sh
+RUN lpkg --unlock \
+    && sh /install.sh \
+    && sed -i "s#\"name\": *\"[^\"]*\"#\"name\": \"$IMAGE\"#; s#\"tag\": *\"[^\"]*\"#\"tag\": \"main\"#" /usr/share/abroot/abroot.json \
+    && grep -q "\"$IMAGE\"" /usr/share/abroot/abroot.json \
+    && apt-get clean \
+    && rm -rf /install.sh /tmp/* /var/tmp/* /var/lib/apt/lists/* \
+    && lpkg --lock
