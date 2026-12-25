@@ -1,12 +1,55 @@
-# Singularity packaging
+# Singularity packages
 
-Packaging recipes for [Singularity Desktop](https://github.com/singularityos-lab/singularity-desktop),
-maintained by Singularity OS for Linux distributions.
+Packages of [Singularity Desktop](https://github.com/singularityos-lab/singularity-desktop)
+for Linux distributions, built from source, signed and published here.
 
-Recipes are grouped by package format. See [rpm/](rpm/) for the current RPM
-recipes, source packages and build instructions, including the Nobara 44 snapshot.
+## Install
 
-These recipes and package snapshots are intended for distribution packagers,
-not end users. Distribution-specific configuration, dependency adjustments or
-desktop integration may still be missing. Packagers must review and complete
-the packaging before distributing it to users.
+```sh
+curl -fsSL https://singularityos-lab.github.io/packaging/install.sh | sudo sh
+```
+
+The script adds the repository for your distribution and installs the
+`singularity-desktop` package. Updates then arrive with the updates of the system.
+Log out, or restart, and pick Singularity in the login screen. A system without a
+login screen gets the one of Singularity.
+
+| Distribution | Repository |
+| --- | --- |
+| Debian 13, Ubuntu 25.10 and later | `deb` |
+| Fedora, Nobara | `fedora` |
+| openSUSE Tumbleweed | `opensuse` |
+| Arch Linux | `archlinux` |
+| Solus | `solus` |
+
+All packages are for x86-64.
+
+`singularity-core` installs the desktop without applications. Each application has a
+package of its own, such as `singularity-write`.
+
+## Build
+
+`build/components.json` lists the components with the commit each one is built from.
+`build/build.py` compiles them in the image that `build/Containerfile` describes, and
+`build/package.py` turns the result into packages:
+
+```sh
+podman build -t singularity-build build
+podman run --rm -v "$PWD:/s:ro" -v "$PWD/work:/work" -v "$PWD/out:/out" singularity-build \
+    python3 /s/build/build.py --work /work --out /out singularity-toolkit singularity-calculator
+podman run --rm -v "$PWD:/s:ro" -v "$PWD/out:/out:ro" -v "$PWD/packages:/packages" singularity-build \
+    python3 /s/build/package.py --trees /out --out /packages --version 1 --format deb
+```
+
+`build/pin.py` moves every component to the latest commit of its repository. A push to
+`main` that changes `build` rebuilds and publishes all the packages.
+
+`build/packages.json` holds the descriptions and dependencies, with the names each
+distribution gives them. Libraries whose name differs between distributions travel in
+`singularity-libraries`, in a folder only Singularity reads.
+
+The packages and indexes are signed with the key in `singularity.asc`.
+
+## RPM specs
+
+`rpm` has the sources of the October 2026 snapshot for Nobara 44, which these packages replace.

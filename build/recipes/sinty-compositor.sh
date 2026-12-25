@@ -1,6 +1,8 @@
 # The compositor carries its own wlroots and scenefx.
-export PKG_CONFIG_PATH=$COMPOSITOR_PREFIX/lib/pkgconfig:$COMPOSITOR_PREFIX/share/pkgconfig
-build=$WORK/build/labwc
+if [ -n "${COMPOSITOR_PREFIX:-}" ]; then
+    export PKG_CONFIG_PATH=$COMPOSITOR_PREFIX/lib/pkgconfig:$COMPOSITOR_PREFIX/share/pkgconfig
+fi
+build=$WORK/build/sinty-compositor
 rm -rf "$build"
 meson setup "$build" . --prefix=/usr --libdir=lib --sysconfdir=/etc \
     --buildtype=release -Dstrip=true --default-library=static \

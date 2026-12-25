@@ -1,0 +1,171 @@
+name: Packages
+
+on:
+  push:
+    branches: [main]
+    paths: [build/**, .github/workflows/packages.yml]
+  workflow_dispatch:
+
+concurrency:
+  group: packages
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: read
+
+env:
+  BASE: singularity-system-core iride singularity-loginui singularity-toolkit
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      name: ${{ steps.name.outputs.name }}
+      parts: ${{ steps.parts.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: name
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY}/build:${{ hashFiles('build/Containerfile') }}" >> "$GITHUB_OUTPUT"
+      - id: parts
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'END'
+          import json, os
+          names = [item["name"] for item in json.load(open("build/components.json"))]
+          print("parts=" + json.dumps([name for name in names if name not in os.environ["BASE"].split()]))
+          END
+      - name: Build the image
+        env:
+          IMAGE: ${{ steps.name.outputs.name }}
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker manifest inspect "$IMAGE" > /dev/null 2>&1 && exit 0
+          docker build -t "$IMAGE" build
+          docker push "$IMAGE"
+
+  base:
+    needs: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    container: ${{ needs.image.outputs.name }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 build/build.py --work /work --out /out $BASE
+      - run: tar -C / --zstd -cf base.tar.zst work/prefix out
+      - uses: actions/upload-artifact@v5
+        with:
+          name: base
+          path: base.tar.zst
+          compression-level: 0
+          retention-days: 3
+
+  part:
+    needs: [image, base]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    container: ${{ needs.image.outputs.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.image.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v6
+        with:
+          name: base
+      - run: |
+          tar -C / --zstd -xf base.tar.zst work
+          python3 build/build.py --work /work --out /out ${{ matrix.part }}
+          tar -C / --zstd -cf part.tar.zst out
+      - uses: actions/upload-artifact@v5
+        with:
+          name: part-${{ matrix.part }}
+          path: part.tar.zst
+          compression-level: 0
+          retention-days: 3
+
+  repository:
+    needs: [image, part]
+    runs-on: ubuntu-latest
+    container: ${{ needs.image.outputs.name }}
+    strategy:
+      matrix:
+        format: [deb, fedora, opensuse, archlinux, solus]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v6
+        with:
+          path: parts
+      - name: Unpack
+        run: |
+          for archive in parts/*/*.tar.zst; do tar -C / --zstd -xf "$archive" out; done
+      - name: Package
+        run: |
+          python3 build/package.py --trees /out --out packages --format ${{ matrix.format }} \
+              --version "$(date -u +%Y.%m.%d)" --release ${{ github.run_number }}
+      - name: Index and sign
+        env:
+          KEY: ${{ secrets.PACKAGES_GPG_KEY }}
+        run: |
+          echo "$KEY" | gpg --batch --import
+          key=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr/ { print $10; exit }')
+          python3 build/repository.py --format ${{ matrix.format }} --packages packages --key "$key" \
+              --base "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/${{ matrix.format }}" \
+              --metadata "metadata/${{ matrix.format }}"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: packages-${{ matrix.format }}
+          path: packages
+          compression-level: 0
+          retention-days: 3
+      - uses: actions/upload-artifact@v5
+        if: matrix.format == 'fedora' || matrix.format == 'opensuse'
+        with:
+          name: metadata-${{ matrix.format }}
+          path: metadata
+          retention-days: 3
+
+  publish:
+    needs: repository
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v6
+        with:
+          path: artifacts
+      - name: Upload the packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for folder in artifacts/packages-*; do
+              sh build/publish.sh "${folder#artifacts/packages-}" "$folder"
+          done
+      - name: Prepare the site
+        run: |
+          mkdir site
+          cp -r artifacts/metadata-*/* site/
+          cp -r repository/* singularity.asc site/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: pages
+        uses: actions/deploy-pages@v4
+      - name: Remove the packages of earlier builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for folder in artifacts/packages-*; do
+              sh build/publish.sh --prune "${folder#artifacts/packages-}" "$folder"
+          done

@@ -1,10 +1,11 @@
 # The build runs on the oldest C library the packages support.
 FROM docker.io/library/debian:13
 
-ARG FOUNDATION_VERSION=1.7.0
+ARG FOUNDATION_VERSION=1.7.1
 ARG ZIG_VERSION=0.16.0
 ARG GTK_VERSION=4.24.2
 ARG MESON_VERSION=1.13.1
+ARG NFPM_VERSION=2.49.2
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential clang-19 lld-19 bison flex ninja-build pkg-config gettext git \
@@ -23,6 +24,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libxcb-dri3-dev libxcb-ewmh-dev libxcb-icccm4-dev libxcb-present-dev \
     libxcb-render-util0-dev libxcb-res0-dev libxcb-shm0-dev libxcb-xfixes0-dev \
     libxcb-xinput-dev libxkbcommon-dev libxml2-dev libzstd-dev nettle-dev \
+    golang-go apt-utils createrepo-c gnupg pacman-package-manager rpm \
     glslang-tools hwdata libgraphene-1.0-dev libxkbregistry-dev sassc \
     libdrm-dev libxi-dev libxrandr-dev libxcursor-dev libxdamage-dev libxinerama-dev wayland-protocols xwayland zlib1g-dev \
     && rm -rf /var/lib/apt/lists/*
@@ -35,7 +37,9 @@ RUN mkdir -p /opt/foundation /opt/zig /opt/meson \
        | tar xz --strip-components=1 -C /opt/foundation \
     && curl -fsSL "https://ziglang.org/download/${ZIG_VERSION}/zig-x86_64-linux-${ZIG_VERSION}.tar.xz" \
        | tar xJ --strip-components=1 -C /opt/zig \
-    && ln -s /opt/zig/zig /usr/local/bin/zig
+    && ln -s /opt/zig/zig /usr/local/bin/zig \
+    && curl -fsSL "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/nfpm_${NFPM_VERSION}_Linux_x86_64.tar.gz" \
+       | tar xz -C /usr/local/bin nfpm
 
 # Debian 13 ships older releases of these than the compositor needs.
 ENV COMPOSITOR_PREFIX=/opt/compositor
@@ -59,10 +63,12 @@ RUN set -eu; mkdir /usr/src/deps; cd /usr/src/deps; \
         -Dxkb-config-root=/usr/share/X11/xkb -Dx-locale-root=/usr/share/X11/locale; \
     rm -rf /usr/src/deps
 
-# The icon compiler draws with a newer GTK than the base system has.
+# The icon compiler draws with a newer GTK than the base system has, and without
+# a display: a release build of GTK has to keep the check for a missing one.
 RUN mkdir -p /usr/src/gtk \
     && curl -fsSL "https://download.gnome.org/sources/gtk/${GTK_VERSION%.*}/gtk-${GTK_VERSION}.tar.xz" \
        | tar xJ --strip-components=1 -C /usr/src/gtk \
+    && sed -i 's/gtk_internal_return_val_if_fail/g_return_val_if_fail/' /usr/src/gtk/gtk/gtkstyleprovider.c \
     && meson setup /usr/src/gtk/build /usr/src/gtk --prefix=/opt/gtk --libdir=lib \
        --buildtype=release -Dx11-backend=false -Dbroadway-backend=false \
        -Dmedia-gstreamer=disabled -Dprint-cups=disabled -Dvulkan=disabled \

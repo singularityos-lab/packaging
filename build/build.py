@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Build the components listed in components.json into one tree each.
 
-usage: build.py [--sources DIR] --work DIR --out DIR COMPONENT...
+usage: build.py [--sources DIR] [--source REPO=DIR] [--root DIR] [--static] --work DIR --out DIR COMPONENT...
+
+COMPONENT is a name of components.json, or one of these groups: system for the
+desktop without applications, essential, core or all to add more applications.
 
 The toolkit comes first: every other Foundation program links its libraries.
+With --static each program carries the toolkit instead.
 """
 import argparse
 import json
@@ -17,7 +21,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PRIVATE = "/usr/lib/singularity/lib"
 TRIPLE = "x86_64-unknown-linux-gnu"
-SHARED = ("sit", "sit.gio", "sinty", "sinty.i18n")
 GITHUB = "https://github.com/singularityos-lab/"
 
 
@@ -29,6 +32,9 @@ def run(*command, cwd=None, env=None):
 class Builder:
     def __init__(self, arguments):
         self.sources = arguments.sources and arguments.sources.resolve()
+        self.chosen = dict(item.split("=", 1) for item in arguments.source)
+        self.root = arguments.root and arguments.root.resolve()
+        self.static = arguments.static
         self.work = arguments.work.resolve()
         self.out = arguments.out.resolve()
         self.prefix = self.work / "prefix"
@@ -38,12 +44,19 @@ class Builder:
         self.out.mkdir(parents=True, exist_ok=True)
         self.driver = self.write_driver()
 
+    @staticmethod
+    def clang():
+        for name in ("clang-19", "clang"):
+            if shutil.which(name):
+                return name
+        sys.exit("clang is missing")
+
     def write_driver(self):
         """The compiler calls it for native C and for the link."""
         driver = self.work / "cc"
         driver.write_text(
             "#!/bin/sh\n"
-            f"set -- clang-19 -O2 -I{self.prefix}/usr/include \"$@\" -Wno-unused-command-line-argument\n"
+            f"set -- {self.clang()} -O2 -I{self.prefix}/usr/include \"$@\" -Wno-unused-command-line-argument\n"
             "for argument in \"$@\"; do\n"
             "    case \"$argument\" in -c|-E|-S|--version|-v) exec \"$@\" ;; esac\n"
             "done\n"
@@ -55,9 +68,9 @@ class Builder:
     def checkout(self, repo, commit):
         tree = self.work / "source" / repo
         shutil.rmtree(tree, ignore_errors=True)
-        if self.sources and (self.sources / repo).is_dir():
-            shutil.copytree(self.sources / repo, tree, symlinks=True,
-                            ignore=shutil.ignore_patterns(".git"))
+        local = self.local(repo)
+        if local:
+            shutil.copytree(local, tree, symlinks=True, ignore=self.foreign)
             return tree
         tree.mkdir(parents=True)
         run("git", "init", "-q", cwd=tree)
@@ -66,18 +79,39 @@ class Builder:
         run("git", "submodule", "update", "-q", "--init", "--depth=1", cwd=tree)
         return tree
 
-    def share_toolkit(self, tree):
-        names = "|".join(re.escape(name) for name in SHARED)
-        line = re.compile(rf"^(dependency (?:{names}) \S+ registry foundation)$", re.M)
-        for manifest in tree.rglob("foundation.package"):
-            manifest.write_text(line.sub(r"\1 link shared", manifest.read_text()))
+    @staticmethod
+    def foreign(folder, names):
+        """Skip the history, the build trees and the other repositories in a tree."""
+        return [name for name in names if name in (".git", "build")
+                or (Path(folder) / name / ".git").exists()]
+
+    def local(self, repo):
+        """The tree to take a repository from, or nothing to fetch it."""
+        if repo in self.chosen:
+            return Path(self.chosen[repo]).resolve()
+        if self.sources and any((self.sources / repo).glob("*")):
+            return self.sources / repo
+        return None
+
+    @property
+    def toolkit_sources(self):
+        return self.prefix / "toolkit"
+
+    def use_toolkit(self, tree):
+        """Take the packages of the toolkit from its sources, and link its libraries."""
+        if self.static:
+            return
+        run(sys.executable, self.toolkit_sources / "libsinty/scripts/link-toolkit.py",
+            self.toolkit_sources, tree)
+
+    def resolve(self, package):
+        run("foundation", "package", "update", ".", "--compiler",
+            shutil.which("foundationc"), cwd=package)
 
     def foundation(self, package, output, library):
         """Build the Foundation package in `package`."""
         output.parent.mkdir(parents=True, exist_ok=True)
-        run("foundationc", "package", "resolve", ".", cwd=package)
-        run("foundation", "package", "prepare", ".", "--compiler",
-            shutil.which("foundationc"), cwd=package)
+        self.resolve(package)
         target = ["--triple", TRIPLE, "--sysroot", "/", "--cc", self.driver,
                   "--library-path", f"{self.prefix}{PRIVATE}"]
         if not library:
@@ -89,7 +123,7 @@ class Builder:
         run("foundationc", "build-library", ".", "-o", bundle,
             "--kind", "shared", "--abi", "fn", *target, cwd=package)
         built = [path for path in (bundle / "lib").glob("*.so*")
-                 if not path.name.startswith("libfoundation-runtime")]
+                 if not path.is_symlink() and not path.name.startswith("libfoundation-runtime")]
         if len(built) != 1:
             sys.exit(f"{package}: expected one library, got {built}")
         shutil.copy2(built[0], output)
@@ -97,17 +131,19 @@ class Builder:
 
     def toolkit(self, item, stage):
         libraries = self.prefix / PRIVATE.lstrip("/")
-        libraries.mkdir(parents=True, exist_ok=True)
+        shutil.rmtree(libraries, ignore_errors=True)
+        libraries.mkdir(parents=True)
         trees = {}
+        shutil.rmtree(self.toolkit_sources, ignore_errors=True)
         for repo, commit in item["repos"].items():
-            trees[repo] = self.checkout(repo, commit)
-            self.share_toolkit(trees[repo])
+            trees[repo] = self.toolkit_sources / repo
+            shutil.copytree(self.checkout(repo, commit), trees[repo], symlinks=True)
+        self.use_toolkit(self.toolkit_sources)
+        built = set()
         for repo, folder in item["packages"]:
             package = trees[repo] / folder
             print(f"toolkit: {repo}/{folder}", flush=True)
-            run("foundationc", "package", "resolve", ".", cwd=package)
-            run("foundation", "package", "prepare", ".", "--compiler",
-                shutil.which("foundationc"), cwd=package)
+            self.resolve(package)
             bundle = self.work / "bundle"
             shutil.rmtree(bundle, ignore_errors=True)
             run("foundationc", "build-library", ".", "-o", bundle,
@@ -115,14 +151,17 @@ class Builder:
                 "--sysroot", "/", "--cc", self.driver, "--library-path", libraries,
                 cwd=package)
             run("cp", "-a", f"{bundle}/lib/.", libraries)
+            built.update(path.name for path in (bundle / "lib").glob("*.so*"))
         private = stage / PRIVATE.lstrip("/")
         private.mkdir(parents=True)
-        for library in libraries.glob("*.so*"):
+        for library in (libraries / name for name in sorted(built)):
             shutil.copy2(library, private, follow_symlinks=False)
             if not library.is_symlink():
                 run("strip", "--strip-unneeded", private / library.name)
         icons = stage / "usr/share/sit/icons"
         shutil.copytree(trees["sit"] / "foundation/sit/icons", icons)
+        shutil.copytree(trees["libsinty"] / "data", stage / "usr/share/singularity",
+                        dirs_exist_ok=True)
 
     def meson(self, item, tree, stage, options):
         build = self.work / "build" / item["name"]
@@ -142,12 +181,15 @@ class Builder:
             env={**env, "DESTDIR": str(stage)})
 
     def application(self, item, stage):
-        tree = self.checkout(item["repo"], item.get("commit", ""))
-        self.share_toolkit(tree)
+        tree = self.checkout(item["repo"], item.get("commit", "")) / item.get("folder", "")
+        self.use_toolkit(tree)
         built = self.work / "programs" / item["name"]
         shutil.rmtree(built, ignore_errors=True)
         options = []
         for member in item.get("members", []):
+            # The program that loads a module has to share the toolkit with it.
+            if self.static and member["output"].endswith(".so"):
+                continue
             output = built / member["output"]
             print(f"{item['name']}: {member['folder']}", flush=True)
             self.foundation(tree / member["folder"], output, member["output"].endswith(".so"))
@@ -189,7 +231,22 @@ class Builder:
         for folder in sorted((path for path in stage.rglob("*") if path.is_dir()), reverse=True):
             if not any(folder.iterdir()):
                 folder.rmdir()
+        if self.root:
+            self.root.mkdir(parents=True, exist_ok=True)
+            run("cp", "-a", "--no-preserve=ownership", f"{stage}/.", self.root)
         print(f"{name}: done", flush=True)
+
+    def expand(self, names):
+        """Replace the groups in `names` by their components."""
+        tiers = ["system", "essential", "core", "all"]
+        wanted = []
+        for name in names:
+            if name not in tiers:
+                wanted.append(name)
+                continue
+            reach = [None, "essential", "core", "extra"][:tiers.index(name) + 1]
+            wanted += [key for key, item in self.components.items() if item.get("tier") in reach]
+        return list(dict.fromkeys(wanted))
 
     def relocate(self):
         for description in self.prefix.glob("usr/lib/pkgconfig/*.pc"):
@@ -201,12 +258,15 @@ class Builder:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sources", type=Path)
+    parser.add_argument("--source", action="append", default=[], metavar="REPO=DIR")
+    parser.add_argument("--root", type=Path)
+    parser.add_argument("--static", action="store_true")
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("components", nargs="+")
     arguments = parser.parse_args()
     builder = Builder(arguments)
-    for name in arguments.components:
+    for name in builder.expand(arguments.components):
         builder.component(name)
 
 

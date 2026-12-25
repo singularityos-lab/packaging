@@ -1,0 +1,4 @@
+Types: deb
+URIs: https://github.com/singularityos-lab/packaging/releases/download/deb
+Suites: /
+Signed-By: /etc/apt/keyrings/singularity.asc

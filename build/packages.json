@@ -1,0 +1,649 @@
+{
+  "system": [
+    "libc.so.6",
+    "libm.so.6",
+    "libdl.so.2",
+    "libpthread.so.0",
+    "librt.so.1",
+    "libresolv.so.2",
+    "ld-linux-x86-64.so.2",
+    "libgcc_s.so.1",
+    "libstdc++.so.6"
+  ],
+  "libraries": {
+    "libEGL.so.1": {
+      "deb": "libegl1",
+      "archlinux": "libglvnd",
+      "solus": "libglvnd"
+    },
+    "libGLESv2.so.2": {
+      "deb": "libgles2",
+      "archlinux": "libglvnd",
+      "solus": "libglvnd"
+    },
+    "libarchive.so.13": {
+      "deb": "libarchive13t64 | libarchive13",
+      "archlinux": "libarchive",
+      "solus": "libarchive"
+    },
+    "libcairo.so.2": {
+      "deb": "libcairo2",
+      "archlinux": "cairo",
+      "solus": "libcairo"
+    },
+    "libdrm.so.2": {
+      "deb": "libdrm2",
+      "archlinux": "libdrm",
+      "solus": "libdrm"
+    },
+    "libffi.so.8": {
+      "deb": "libffi8",
+      "archlinux": "libffi",
+      "solus": "libffi"
+    },
+    "libfontconfig.so.1": {
+      "deb": "libfontconfig1",
+      "archlinux": "fontconfig",
+      "solus": "fontconfig"
+    },
+    "libfreetype.so.6": {
+      "deb": "libfreetype6",
+      "archlinux": "freetype2",
+      "solus": "freetype2"
+    },
+    "libgbm.so.1": {
+      "deb": "libgbm1",
+      "archlinux": "mesa",
+      "solus": "mesalib"
+    },
+    "libgcrypt.so.20": {
+      "deb": "libgcrypt20",
+      "archlinux": "libgcrypt",
+      "solus": "libgcrypt"
+    },
+    "libgdk_pixbuf-2.0.so.0": {
+      "deb": "libgdk-pixbuf-2.0-0",
+      "archlinux": "gdk-pixbuf2",
+      "solus": "gdk-pixbuf"
+    },
+    "libgio-2.0.so.0": {
+      "deb": "libglib2.0-0t64 | libglib2.0-0",
+      "archlinux": "glib2",
+      "solus": "glib2"
+    },
+    "libglib-2.0.so.0": {
+      "deb": "libglib2.0-0t64 | libglib2.0-0",
+      "archlinux": "glib2",
+      "solus": "glib2"
+    },
+    "libgmodule-2.0.so.0": {
+      "deb": "libglib2.0-0t64 | libglib2.0-0",
+      "archlinux": "glib2",
+      "solus": "glib2"
+    },
+    "libgnutls.so.30": {
+      "deb": "libgnutls30t64 | libgnutls30",
+      "archlinux": "gnutls",
+      "solus": "libgnutls"
+    },
+    "libgobject-2.0.so.0": {
+      "deb": "libglib2.0-0t64 | libglib2.0-0",
+      "archlinux": "glib2",
+      "solus": "glib2"
+    },
+    "libgthread-2.0.so.0": {
+      "deb": "libglib2.0-0t64 | libglib2.0-0",
+      "archlinux": "glib2",
+      "solus": "glib2"
+    },
+    "libharfbuzz-subset.so.0": {
+      "deb": "libharfbuzz-subset0",
+      "archlinux": "harfbuzz",
+      "solus": "harfbuzz"
+    },
+    "libharfbuzz.so.0": {
+      "deb": "libharfbuzz0b",
+      "archlinux": "harfbuzz",
+      "solus": "harfbuzz"
+    },
+    "libinput.so.10": {
+      "deb": "libinput10",
+      "archlinux": "libinput",
+      "solus": "libinput"
+    },
+    "libjson-glib-1.0.so.0": {
+      "deb": "libjson-glib-1.0-0",
+      "archlinux": "json-glib",
+      "solus": "libjson-glib"
+    },
+    "liblcms2.so.2": {
+      "deb": "liblcms2-2",
+      "archlinux": "lcms2",
+      "solus": "liblcms2"
+    },
+    "libpam.so.0": {
+      "deb": "libpam0g",
+      "archlinux": "pam",
+      "solus": "pam"
+    },
+    "libpango-1.0.so.0": {
+      "deb": "libpango-1.0-0",
+      "archlinux": "pango",
+      "solus": "pango"
+    },
+    "libpangocairo-1.0.so.0": {
+      "deb": "libpangocairo-1.0-0",
+      "archlinux": "pango",
+      "solus": "pango"
+    },
+    "libpangoft2-1.0.so.0": {
+      "deb": "libpangoft2-1.0-0",
+      "archlinux": "pango",
+      "solus": "pango"
+    },
+    "libpeas-2.so.0": {
+      "deb": "libpeas-2-0",
+      "archlinux": "libpeas-2",
+      "solus": "libpeas-2"
+    },
+    "libpipewire-0.3.so.0": {
+      "deb": "libpipewire-0.3-0t64 | libpipewire-0.3-0",
+      "archlinux": "libpipewire",
+      "solus": "pipewire"
+    },
+    "libpixman-1.so.0": {
+      "deb": "libpixman-1-0",
+      "archlinux": "pixman",
+      "solus": "pixman"
+    },
+    "libpng16.so.16": {
+      "deb": "libpng16-16t64 | libpng16-16",
+      "archlinux": "libpng",
+      "solus": "libpng"
+    },
+    "libpulse.so.0": {
+      "deb": "libpulse0",
+      "archlinux": "libpulse",
+      "solus": "pulseaudio"
+    },
+    "librsvg-2.so.2": {
+      "deb": "librsvg2-2",
+      "archlinux": "librsvg",
+      "solus": "librsvg"
+    },
+    "libsane.so.1": {
+      "deb": "libsane1",
+      "archlinux": "sane",
+      "solus": "sane-backends"
+    },
+    "libseat.so.1": {
+      "deb": "libseat1",
+      "archlinux": "seatd",
+      "solus": "seatd"
+    },
+    "libsecret-1.so.0": {
+      "deb": "libsecret-1-0",
+      "archlinux": "libsecret",
+      "solus": "libsecret"
+    },
+    "libsqlite3.so.0": {
+      "deb": "libsqlite3-0",
+      "archlinux": "sqlite",
+      "solus": "sqlite3"
+    },
+    "libsystemd.so.0": {
+      "deb": "libsystemd0",
+      "archlinux": "systemd-libs",
+      "solus": "systemd"
+    },
+    "libtiff.so.6": {
+      "deb": "libtiff6",
+      "archlinux": "libtiff",
+      "solus": "libtiff"
+    },
+    "libturbojpeg.so.0": {
+      "deb": "libturbojpeg0 | libturbojpeg",
+      "archlinux": "libjpeg-turbo",
+      "solus": "libjpeg-turbo"
+    },
+    "libudev.so.1": {
+      "deb": "libudev1",
+      "archlinux": "systemd-libs",
+      "solus": "systemd"
+    },
+    "libvulkan.so.1": {
+      "deb": "libvulkan1",
+      "archlinux": "vulkan-icd-loader",
+      "solus": "vulkan"
+    },
+    "libwayland-client.so.0": {
+      "deb": "libwayland-client0",
+      "archlinux": "wayland",
+      "solus": "wayland"
+    },
+    "libwayland-cursor.so.0": {
+      "deb": "libwayland-cursor0",
+      "archlinux": "wayland",
+      "solus": "wayland"
+    },
+    "libwayland-egl.so.1": {
+      "deb": "libwayland-egl1",
+      "archlinux": "wayland",
+      "solus": "wayland"
+    },
+    "libwayland-server.so.0": {
+      "deb": "libwayland-server0",
+      "archlinux": "wayland",
+      "solus": "wayland"
+    },
+    "libwebp.so.7": {
+      "deb": "libwebp7",
+      "archlinux": "libwebp",
+      "solus": "libwebp"
+    },
+    "libwebpdemux.so.2": {
+      "deb": "libwebpdemux2",
+      "archlinux": "libwebp",
+      "solus": "libwebp"
+    },
+    "libxcb-composite.so.0": {
+      "deb": "libxcb-composite0",
+      "archlinux": "libxcb",
+      "solus": "libxcb"
+    },
+    "libxcb-dri3.so.0": {
+      "deb": "libxcb-dri3-0",
+      "archlinux": "libxcb",
+      "solus": "libxcb"
+    },
+    "libxcb-ewmh.so.2": {
+      "deb": "libxcb-ewmh2",
+      "archlinux": "xcb-util-wm",
+      "solus": "xcb-util-wm"
+    },
+    "libxcb-icccm.so.4": {
+      "deb": "libxcb-icccm4",
+      "archlinux": "xcb-util-wm",
+      "solus": "xcb-util-wm"
+    },
+    "libxcb-present.so.0": {
+      "deb": "libxcb-present0",
+      "archlinux": "libxcb",
+      "solus": "libxcb"
+    },
+    "libxcb-render.so.0": {
+      "deb": "libxcb-render0",
+      "archlinux": "libxcb",
+      "solus": "libxcb"
+    },
+    "libxcb-res.so.0": {
+      "deb": "libxcb-res0",
+      "archlinux": "libxcb",
+      "solus": "libxcb"
+    },
+    "libxcb-shm.so.0": {
+      "deb": "libxcb-shm0",
+      "archlinux": "libxcb",
+      "solus": "libxcb"
+    },
+    "libxcb-xfixes.so.0": {
+      "deb": "libxcb-xfixes0",
+      "archlinux": "libxcb",
+      "solus": "libxcb"
+    },
+    "libxcb-xinput.so.0": {
+      "deb": "libxcb-xinput0",
+      "archlinux": "libxcb",
+      "solus": "libxcb"
+    },
+    "libxcb.so.1": {
+      "deb": "libxcb1",
+      "archlinux": "libxcb",
+      "solus": "libxcb"
+    },
+    "libxkbcommon.so.0": {
+      "deb": "libxkbcommon0",
+      "archlinux": "libxkbcommon",
+      "solus": "libxkbcommon"
+    },
+    "libz.so.1": {
+      "deb": "zlib1g",
+      "archlinux": "zlib",
+      "solus": "zlib"
+    }
+  },
+  "programs": {
+    "portal": {
+      "deb": "xdg-desktop-portal",
+      "rpm": "xdg-desktop-portal",
+      "archlinux": "xdg-desktop-portal",
+      "solus": "xdg-desktop-portal"
+    },
+    "portal-gtk": {
+      "deb": "xdg-desktop-portal-gtk",
+      "rpm": "xdg-desktop-portal-gtk",
+      "archlinux": "xdg-desktop-portal-gtk",
+      "solus": "xdg-desktop-portal-gtk"
+    },
+    "xwayland": {
+      "deb": "xwayland",
+      "rpm": "xorg-x11-server-Xwayland",
+      "archlinux": "xorg-xwayland",
+      "solus": "xorg-xwayland",
+      "opensuse": "xwayland"
+    },
+    "greetd": {
+      "deb": "greetd",
+      "rpm": "greetd",
+      "archlinux": "greetd",
+      "solus": "greetd"
+    },
+    "network": {
+      "deb": "network-manager",
+      "rpm": "NetworkManager",
+      "archlinux": "networkmanager",
+      "solus": "network-manager"
+    },
+    "upower": {
+      "deb": "upower",
+      "rpm": "upower",
+      "archlinux": "upower",
+      "solus": "upower"
+    },
+    "polkit": {
+      "deb": "polkitd | policykit-1",
+      "rpm": "polkit",
+      "archlinux": "polkit",
+      "solus": "polkit"
+    },
+    "audio": {
+      "deb": [
+        "pipewire",
+        "wireplumber",
+        "pipewire-pulse"
+      ],
+      "rpm": [
+        "pipewire",
+        "wireplumber",
+        "pipewire-pulseaudio"
+      ],
+      "archlinux": [
+        "pipewire",
+        "wireplumber",
+        "pipewire-pulse"
+      ],
+      "solus": [
+        "pipewire",
+        "wireplumber"
+      ]
+    },
+    "accounts": {
+      "deb": "accountsservice",
+      "rpm": "accountsservice",
+      "archlinux": "accountsservice",
+      "solus": "accountsservice"
+    },
+    "bluetooth": {
+      "deb": "bluez",
+      "rpm": "bluez",
+      "archlinux": "bluez",
+      "solus": "bluez"
+    },
+    "fonts": {
+      "deb": "fonts-inter | fonts-dejavu-core",
+      "rpm": "rsms-inter-fonts",
+      "archlinux": "inter-font",
+      "solus": "font-inter-ttf",
+      "opensuse": "dejavu-fonts"
+    },
+    "monospace": {
+      "deb": "fonts-dejavu-mono",
+      "rpm": "dejavu-sans-mono-fonts",
+      "archlinux": "ttf-dejavu",
+      "solus": "dejavu-fonts-ttf",
+      "opensuse": "dejavu-fonts"
+    },
+    "graphics": {
+      "deb": [
+        "libgl1-mesa-dri",
+        "mesa-vulkan-drivers"
+      ],
+      "rpm": [
+        "mesa-dri-drivers",
+        "mesa-vulkan-drivers"
+      ],
+      "archlinux": [
+        "mesa",
+        "vulkan-swrast"
+      ],
+      "solus": [
+        "mesalib"
+      ],
+      "opensuse": [
+        "Mesa-dri"
+      ]
+    },
+    "session": {
+      "deb": "dbus-user-session",
+      "rpm": "dbus",
+      "archlinux": "dbus",
+      "solus": "dbus",
+      "opensuse": "dbus-1"
+    },
+    "realtime": {
+      "deb": "rtkit",
+      "rpm": "rtkit",
+      "archlinux": "rtkit",
+      "solus": "rtkit"
+    },
+    "filesearch": {
+      "deb": "localsearch",
+      "rpm": "localsearch",
+      "archlinux": "localsearch",
+      "solus": "localsearch"
+    },
+    "xresources": {
+      "deb": "x11-xserver-utils",
+      "rpm": "xrdb",
+      "archlinux": "xorg-xrdb",
+      "solus": "xrdb"
+    },
+    "speech": {
+      "deb": "espeak-ng",
+      "rpm": "espeak-ng",
+      "archlinux": "espeak-ng",
+      "solus": "espeak-ng"
+    },
+    "camera": {
+      "deb": [
+        "gstreamer1.0-plugins-base",
+        "gstreamer1.0-plugins-good"
+      ],
+      "rpm": [
+        "gstreamer1-plugins-base",
+        "gstreamer1-plugins-good"
+      ],
+      "archlinux": [
+        "gst-plugins-base",
+        "gst-plugins-good"
+      ],
+      "solus": [
+        "gstreamer-1.0-plugins-base",
+        "gstreamer-1.0-plugins-good"
+      ],
+      "opensuse": [
+        "gstreamer-plugins-base",
+        "gstreamer-plugins-good"
+      ]
+    },
+    "accessibility": {
+      "deb": "at-spi2-core",
+      "rpm": "at-spi2-core",
+      "archlinux": "at-spi2-core",
+      "solus": "at-spi2"
+    }
+  },
+  "packages": {
+    "singularity-desktop": {
+      "description": "Singularity desktop with all its applications",
+      "group": [
+        "essential",
+        "core",
+        "extra"
+      ],
+      "depends": [
+        "singularity-core"
+      ]
+    },
+    "singularity-core": {
+      "description": "Singularity desktop without applications",
+      "group": "system",
+      "members": [
+        "singularity-shell",
+        "singularity-session",
+        "singularity-greeter",
+        "sinty-compositor",
+        "singularity-themes",
+        "singularity-wallpapers",
+        "singularity-desktop-data",
+        "xdg-desktop-portal-singularity",
+        "singularity-polkit-agent",
+        "singularity-keyring",
+        "singularity-accounts",
+        "singularity-sharing",
+        "singularity-nearby",
+        "singularity-splash",
+        "sinty-speechd",
+        "sinty-screen-reader",
+        "singularity-gestures",
+        "iride",
+        "singularity-toolkit"
+      ]
+    },
+    "singularity-libraries": {
+      "description": "Libraries shared by the Singularity programs"
+    },
+    "singularity-toolkit": {
+      "description": "sit and libsinty toolkits",
+      "license": "LGPL-2.1-or-later"
+    },
+    "singularity-system-core": {
+      "description": "System library of the Singularity desktop"
+    },
+    "iride": {
+      "description": "Iride icon library and image loader"
+    },
+    "singularity-loginui": {
+      "description": "Login interface library of the Singularity desktop"
+    },
+    "sinty-compositor": {
+      "description": "Wayland compositor of the Singularity desktop",
+      "license": "GPL-2.0-only",
+      "programs": [
+        "xwayland",
+        "graphics"
+      ]
+    },
+    "singularity-shell": {
+      "description": "Panel, dock, overview, settings and lock screen of the Singularity desktop",
+      "depends": [
+        "singularity-desktop-data",
+        "singularity-themes"
+      ],
+      "programs": [
+        "network",
+        "upower",
+        "audio",
+        "accounts",
+        "fonts",
+        "monospace"
+      ],
+      "wants": [
+        "bluetooth",
+        "realtime",
+        "filesearch",
+        "xresources"
+      ]
+    },
+    "singularity-session": {
+      "description": "Session of the Singularity desktop",
+      "depends": [
+        "sinty-compositor",
+        "singularity-shell"
+      ],
+      "programs": [
+        "session"
+      ]
+    },
+    "singularity-greeter": {
+      "description": "Login screen of the Singularity desktop",
+      "depends": [
+        "singularity-session"
+      ],
+      "programs": [
+        "greetd"
+      ]
+    },
+    "singularity-desktop-data": {
+      "description": "Settings, units and icons of the Singularity desktop"
+    },
+    "singularity-splash": {
+      "description": "Splash of the Singularity session"
+    },
+    "singularity-themes": {
+      "description": "Icons, cursors and themes of the Singularity desktop"
+    },
+    "singularity-wallpapers": {
+      "description": "Wallpapers of the Singularity desktop"
+    },
+    "xdg-desktop-portal-singularity": {
+      "description": "Desktop portal of the Singularity desktop",
+      "programs": [
+        "portal",
+        "portal-gtk"
+      ]
+    },
+    "singularity-polkit-agent": {
+      "description": "Authentication agent of the Singularity desktop",
+      "programs": [
+        "polkit"
+      ]
+    },
+    "singularity-keyring": {
+      "description": "Password keyring of the Singularity desktop"
+    },
+    "singularity-accounts": {
+      "description": "Online accounts of the Singularity desktop"
+    },
+    "singularity-sharing": {
+      "description": "File, screen and device sharing of the Singularity desktop"
+    },
+    "singularity-nearby": {
+      "description": "Nearby sharing of the Singularity desktop"
+    },
+    "sinty-speechd": {
+      "description": "Speech service of the Singularity desktop",
+      "license": "GPL-3.0-only",
+      "programs": [
+        "speech"
+      ]
+    },
+    "sinty-screen-reader": {
+      "description": "Screen reader of the Singularity desktop",
+      "license": "GPL-3.0-only",
+      "depends": [
+        "sinty-speechd"
+      ],
+      "programs": [
+        "accessibility"
+      ]
+    },
+    "singularity-gestures": {
+      "description": "Hand control for the Singularity desktop",
+      "license": "LGPL-2.1-or-later",
+      "programs": [
+        "camera"
+      ]
+    }
+  }
+}
