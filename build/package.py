@@ -80,7 +80,8 @@ class Packager:
 
     def dependencies(self, name, tree):
         wanted = set()
-        for library in {entry for path in files(tree) for entry in needed(path)}:
+        inside = {path.name for path in tree.rglob("*.so*")}
+        for library in {entry for path in files(tree) for entry in needed(path)} - inside:
             if library in CATALOG["system"]:
                 continue
             owner = self.owners.get(library)

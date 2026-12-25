@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths: [build/**, .github/workflows/packages.yml]
   workflow_dispatch:
+    inputs:
+      run:
+        description: Package the components another run built, by its number
+        default: ""
 
 concurrency:
   group: packages
@@ -49,6 +53,7 @@ jobs:
 
   base:
     needs: image
+    if: ${{ !inputs.run }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     container: ${{ needs.image.outputs.name }}
@@ -90,9 +95,15 @@ jobs:
 
   repository:
     needs: [image, part]
+    if: ${{ !cancelled() && (needs.part.result == 'success' || (inputs.run && needs.image.result == 'success')) }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+      actions: read
     container: ${{ needs.image.outputs.name }}
     strategy:
+      fail-fast: false
       matrix:
         format: [deb, fedora, opensuse, archlinux, solus]
     steps:
@@ -100,6 +111,9 @@ jobs:
       - uses: actions/download-artifact@v6
         with:
           path: parts
+          pattern: "{base,part-*}"
+          run-id: ${{ inputs.run || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Unpack
         run: |
           for archive in parts/*/*.tar.zst; do tar -C / --zstd -xf "$archive" out; done
@@ -131,7 +145,7 @@ jobs:
 
   publish:
     needs: repository
-    if: github.ref == 'refs/heads/main'
+    if: ${{ !cancelled() && needs.repository.result == 'success' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
