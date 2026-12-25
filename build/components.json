@@ -18,8 +18,8 @@
     "kind": "toolkit",
     "repos": {
       "sit": "537b3e2e46b19c82438150c9d9f71b318fa6a6cd",
-      "libsinty": "ef3796c57545619e5d4cc5b2558c7757d08ce0d2",
-      "singularity-draw": "188d674088bf02a91eac2cbff179b5dccfaa2f7b"
+      "libsinty": "fc47ad34dfe9816970312abe0d983f7a23322e52",
+      "singularity-draw": "15ad8b3dbbff048aed54a7ab11e905c57f803672"
     },
     "packages": [
       [
@@ -203,7 +203,7 @@
         "option": "foundation_helper"
       }
     ],
-    "commit": "2971e8cdc10f799902fe544ff5b9009c10ec1842"
+    "commit": "513760ab755958baa01a2eb3a1c7d28e660aa568"
   },
   {
     "name": "singularity-keyring",
@@ -217,9 +217,10 @@
     ],
     "options": [
       "-Dpam=true",
-      "-Dpam_dir=/usr/lib/x86_64-linux-gnu/security"
+      "-Dpam_dir=/usr/lib/x86_64-linux-gnu/security",
+      "-Dservice_dir=/usr/share/singularity/services"
     ],
-    "commit": "f99f2d2675efd268ca14ec2336f4ce3e89d71cfa"
+    "commit": "7731b84bd9e9c5115e752638699ec365404964e2"
   },
   {
     "name": "singularity-accounts",
@@ -266,7 +267,7 @@
         "option": "foundation_binary"
       }
     ],
-    "commit": "844650d084c46d405cb25f9832359f3b9c777586"
+    "commit": "dbed1af9554b59cff2b33b6da3e83a6d28f4c898"
   },
   {
     "name": "singularity-files",
@@ -470,7 +471,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "3e6e02988b96d5664f11517f2cc05b656fa5f375",
+    "commit": "272c705d60ccc99ec5b5e8422146f8fc509e1bfe",
     "tier": "core"
   },
   {
@@ -907,7 +908,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "91c045dac11746bed0880affacdaa5c101a59522",
+    "commit": "7fed32506980375329e932650c88de1906226c54",
     "tier": "core"
   },
   {
@@ -960,7 +961,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "6181476bba7749db79717b8919aa4508e5892347",
+    "commit": "8c600425584003396fb76c511ffcc9fd1b7216e6",
     "tier": "extra"
   },
   {
@@ -1018,7 +1019,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "590abb335fdaa066d63593f63a1b4215951f8552",
+    "commit": "34f8ac1ef8e8e926ffe67564aa2a20d4cb91135a",
     "tier": "extra"
   },
   {
@@ -1260,7 +1261,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "188d674088bf02a91eac2cbff179b5dccfaa2f7b",
+    "commit": "15ad8b3dbbff048aed54a7ab11e905c57f803672",
     "tier": "extra"
   },
   {
@@ -1292,7 +1293,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "f2f11e550befdac527ed697e044744ee7e289b56",
+    "commit": "e2f176fc0ec401ca78e6cd44a27841a7bb5f6a3d",
     "tier": "extra"
   },
   {
@@ -1308,7 +1309,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "ed8b0aa221af6395310a905b6b0aab49dbc907d4",
+    "commit": "d6982f36a05bedfa8941945ead0d363e8cbccbc1",
     "tier": "extra"
   },
   {
@@ -1355,7 +1356,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "8d9a9643ced68e2eb2d0701cbdb58b443e5a6ee0",
+    "commit": "1163083444b010fb4b597b456c1ef642e91c8346",
     "tier": "extra"
   },
   {
@@ -1376,7 +1377,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "44c2faf9298ecbd82d625f02fc4bb10c19c68ae7",
+    "commit": "f8f343f37a6b160a76241c7b19ae38b59edddf98",
     "tier": "extra"
   },
   {
@@ -1392,7 +1393,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "6858edf233b856fa4b61d22da6e27157b03d3b36",
+    "commit": "0107846e22306268ae8c182899f43e16ec726c51",
     "tier": "extra"
   },
   {
@@ -1408,7 +1409,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "34417ef852ff8995727df5eddc43318b0e867613",
+    "commit": "8ef3f813ffb55b934b5c87ff857db61962886310",
     "tier": "extra"
   },
   {
@@ -1424,7 +1425,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "1577f027f6b9eed685c814b95916e94cb604065b",
+    "commit": "9a53c26f03479c228eb54408023d4e5ba0bf1770",
     "tier": "extra"
   },
   {
@@ -1455,7 +1456,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "3bf276da6864c11eaf4b3b5c3ad29a53b9d08c2b",
+    "commit": "efe94c06d05e0ef0595d7e15f9634fa5d5c50bae",
     "tier": "extra"
   },
   {
