@@ -11,35 +11,57 @@
     "libstdc++.so.6"
   ],
   "libraries": {
-    "libEGL.so.1": {
-      "deb": "libegl1",
-      "archlinux": "libglvnd",
-      "solus": "libglvnd"
-    },
-    "libGLESv2.so.2": {
-      "deb": "libgles2",
-      "archlinux": "libglvnd",
-      "solus": "libglvnd"
-    },
     "libarchive.so.13": {
       "deb": "libarchive13t64 | libarchive13",
       "archlinux": "libarchive",
       "solus": "libarchive"
+    },
+    "libbz2.so.1.0": {
+      "deb": "libbz2-1.0",
+      "fedora": null,
+      "opensuse": null,
+      "archlinux": "bzip2",
+      "solus": "bzip2"
     },
     "libcairo.so.2": {
       "deb": "libcairo2",
       "archlinux": "cairo",
       "solus": "libcairo"
     },
+    "libcrypto.so.3": {
+      "deb": "libssl3t64",
+      "archlinux": "openssl-3",
+      "solus": "openssl"
+    },
     "libdrm.so.2": {
       "deb": "libdrm2",
       "archlinux": "libdrm",
       "solus": "libdrm"
     },
+    "libEGL.so.1": {
+      "deb": "libegl1",
+      "archlinux": "libglvnd",
+      "solus": "libglvnd"
+    },
+    "libepoxy.so.0": {
+      "deb": "libepoxy0",
+      "archlinux": "libepoxy",
+      "solus": "libepoxy"
+    },
+    "libexif.so.12": {
+      "deb": "libexif12",
+      "archlinux": "libexif",
+      "solus": "libexif"
+    },
     "libffi.so.8": {
       "deb": "libffi8",
       "archlinux": "libffi",
       "solus": "libffi"
+    },
+    "libfido2.so.1": {
+      "deb": "libfido2-1",
+      "archlinux": "libfido2",
+      "solus": "libfido2"
     },
     "libfontconfig.so.1": {
       "deb": "libfontconfig1",
@@ -50,6 +72,11 @@
       "deb": "libfreetype6",
       "archlinux": "freetype2",
       "solus": "freetype2"
+    },
+    "libfuse3.so.4": {
+      "deb": "libfuse3-4",
+      "archlinux": "fuse3",
+      "solus": "fuse"
     },
     "libgbm.so.1": {
       "deb": "libgbm1",
@@ -71,6 +98,11 @@
       "archlinux": "glib2",
       "solus": "glib2"
     },
+    "libGLESv2.so.2": {
+      "deb": "libgles2",
+      "archlinux": "libglvnd",
+      "solus": "libglvnd"
+    },
     "libglib-2.0.so.0": {
       "deb": "libglib2.0-0t64 | libglib2.0-0",
       "archlinux": "glib2",
@@ -90,6 +122,36 @@
       "deb": "libglib2.0-0t64 | libglib2.0-0",
       "archlinux": "glib2",
       "solus": "glib2"
+    },
+    "libgphoto2.so.6": {
+      "deb": "libgphoto2-6t64",
+      "archlinux": "libgphoto2",
+      "solus": "libgphoto2"
+    },
+    "libgphoto2_port.so.12": {
+      "deb": "libgphoto2-port12t64",
+      "archlinux": "libgphoto2",
+      "solus": "libgphoto2"
+    },
+    "libgstapp-1.0.so.0": {
+      "deb": "libgstreamer-plugins-base1.0-0",
+      "archlinux": "gst-plugins-base-libs",
+      "solus": "gstreamer-plugins-base"
+    },
+    "libgstbase-1.0.so.0": {
+      "deb": "libgstreamer1.0-0",
+      "archlinux": "gstreamer",
+      "solus": "gstreamer"
+    },
+    "libgstreamer-1.0.so.0": {
+      "deb": "libgstreamer1.0-0",
+      "archlinux": "gstreamer",
+      "solus": "gstreamer"
+    },
+    "libgstvideo-1.0.so.0": {
+      "deb": "libgstreamer-plugins-base1.0-0",
+      "archlinux": "gst-plugins-base-libs",
+      "solus": "gstreamer-plugins-base"
     },
     "libgthread-2.0.so.0": {
       "deb": "libglib2.0-0t64 | libglib2.0-0",
@@ -111,6 +173,7 @@
       "archlinux": "libinput",
       "solus": "libinput"
     },
+    "libjpeg.so.62": {},
     "libjson-glib-1.0.so.0": {
       "deb": "libjson-glib-1.0-0",
       "archlinux": "json-glib",
@@ -120,6 +183,32 @@
       "deb": "liblcms2-2",
       "archlinux": "lcms2",
       "solus": "liblcms2"
+    },
+    "libliftoff.so.0": {
+      "deb": "libliftoff0",
+      "archlinux": "libliftoff",
+      "solus": "libliftoff"
+    },
+    "libltdl.so.7": {
+      "deb": "libltdl7",
+      "archlinux": "libtool",
+      "solus": "libtool"
+    },
+    "liblzma.so.5": {
+      "deb": "liblzma5",
+      "archlinux": "xz",
+      "solus": "xz"
+    },
+    "libnettle.so.8": {
+      "deb": "libnettle8t64",
+      "opensuse": null,
+      "archlinux": "nettle3",
+      "solus": "libnettle"
+    },
+    "liborc-0.4.so.0": {
+      "deb": "liborc-0.4-0t64",
+      "archlinux": "orc",
+      "solus": "orc"
     },
     "libpam.so.0": {
       "deb": "libpam0g",
@@ -191,6 +280,11 @@
       "archlinux": "sqlite",
       "solus": "sqlite3"
     },
+    "libssl.so.3": {
+      "deb": "libssl3t64",
+      "archlinux": "openssl-3",
+      "solus": "openssl"
+    },
     "libsystemd.so.0": {
       "deb": "libsystemd0",
       "archlinux": "systemd-libs",
@@ -243,6 +337,11 @@
     },
     "libwebpdemux.so.2": {
       "deb": "libwebpdemux2",
+      "archlinux": "libwebp",
+      "solus": "libwebp"
+    },
+    "libwebpmux.so.3": {
+      "deb": "libwebpmux3",
       "archlinux": "libwebp",
       "solus": "libwebp"
     },
@@ -306,10 +405,20 @@
       "archlinux": "libxkbcommon",
       "solus": "libxkbcommon"
     },
+    "libxml2.so.2": {
+      "opensuse": null,
+      "archlinux": "libxml2-legacy",
+      "solus": "libxml2"
+    },
     "libz.so.1": {
       "deb": "zlib1g",
       "archlinux": "zlib",
       "solus": "zlib"
+    },
+    "libzstd.so.1": {
+      "deb": "libzstd1",
+      "archlinux": "zstd",
+      "solus": "zstd"
     }
   },
   "programs": {
@@ -468,8 +577,8 @@
         "gst-plugins-good"
       ],
       "solus": [
-        "gstreamer-1.0-plugins-base",
-        "gstreamer-1.0-plugins-good"
+        "gstreamer-plugins-base",
+        "gstreamer-plugins-good"
       ],
       "opensuse": [
         "gstreamer-plugins-base",

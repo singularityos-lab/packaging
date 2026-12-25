@@ -3,8 +3,8 @@
 
 usage: package.py --trees DIR --out DIR --version VERSION [--release N] --format deb|fedora|opensuse|archlinux|solus [COMPONENT...]
 
-Libraries whose name is the same on every supported distribution become
-dependencies. The others travel in singularity-libraries, in a private folder.
+A library the distribution has becomes a dependency. The others travel in
+singularity-libraries, in a private folder.
 """
 import argparse
 import json
@@ -67,7 +67,7 @@ class Packager:
         self.out.mkdir(parents=True, exist_ok=True)
 
     def carry(self, name):
-        """Copy a library that changes name between distributions, with what it needs."""
+        """Copy a library the distribution lacks, with what it needs."""
         if name in self.carried:
             return
         listing = subprocess.run(["ldconfig", "-p"], check=True,
@@ -77,7 +77,7 @@ class Packager:
             sys.exit(f"{name}: no such library on this system")
         self.carried[name] = Path(found.group(1)).resolve()
         for other in needed(self.carried[name]):
-            if other not in CATALOG["libraries"] and other not in CATALOG["system"]:
+            if other not in CATALOG["system"] and not self.library(other):
                 self.carry(other)
 
     def dependencies(self, name, tree):
@@ -86,11 +86,9 @@ class Packager:
         for library in {entry for path in files(tree) for entry in needed(path)} - inside:
             if library in CATALOG["system"]:
                 continue
-            owner = self.owners.get(library)
+            owner = self.owners.get(library) or self.library(library)
             if owner:
                 wanted.add(owner)
-            elif library in CATALOG["libraries"]:
-                wanted.add(self.library(library))
             else:
                 self.carry(library)
                 wanted.add(LIBRARIES)
@@ -98,9 +96,11 @@ class Packager:
         return wanted
 
     def library(self, name):
-        if self.kind == "rpm":
-            return f"{name}()(64bit)"
-        return CATALOG["libraries"][name][self.kind]
+        """What brings a library in this distribution, or None when it has none."""
+        names = CATALOG["libraries"].get(name)
+        if names is None:
+            return None
+        return names.get(self.format, f"{name}()(64bit)" if self.kind == "rpm" else None)
 
     def own(self, name):
         """A dependency on another package of the same build."""
