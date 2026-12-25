@@ -31,4 +31,4 @@ done
 # shellcheck disable=SC2086
 gh release upload "$format" --clobber $packages
 # shellcheck disable=SC2086
-gh release upload "$format" --clobber $indexes
+[ -z "$indexes" ] || gh release upload "$format" --clobber $indexes
