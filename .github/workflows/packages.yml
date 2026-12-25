@@ -121,6 +121,9 @@ jobs:
         run: |
           python3 build/package.py --trees /out --out packages --format ${{ matrix.format }} \
               --version "$(date -u +%Y.%m.%d)" --release ${{ github.run_number }}
+      - name: Install the Arch tools
+        if: matrix.format == 'archlinux'
+        run: apt-get update -qq && apt-get install -y --no-install-recommends libarchive-tools makepkg
       - name: Index and sign
         env:
           KEY: ${{ secrets.PACKAGES_GPG_KEY }}
