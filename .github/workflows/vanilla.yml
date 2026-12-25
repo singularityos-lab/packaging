@@ -1,9 +1,9 @@
-name: vanilla
+name: Vanilla OS image
 
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: [packages]
+    workflows: [Packages]
     types: [completed]
     branches: [main]
   schedule:
@@ -31,7 +31,8 @@ jobs:
       - name: Build
         run: docker build --pull -t "$IMAGE" -f vanilla/Containerfile .
       - name: Check
-        run: docker run --rm "$IMAGE" sh -c 'dpkg -s singularity-desktop | grep "^Status: install ok installed"'
+        run: |
+          docker run --rm "$IMAGE" sh -c 'dpkg -s singularity-desktop | grep "^Status: install ok installed"'
       - name: Publish
         run: |
           echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
