@@ -122,13 +122,13 @@
   {
     "name": "singularity-desktop-data",
     "repo": "singularity-desktop",
-    "commit": "42e4fca351cadd6c77fe5cf644fcd906000cf836"
+    "commit": "2785dfb8a15a08d363bb8d50ca6179a7f72a2138"
   },
   {
     "name": "singularity-splash",
     "repo": "singularity-desktop",
     "folder": "subprojects/singularity-splash",
-    "commit": "42e4fca351cadd6c77fe5cf644fcd906000cf836"
+    "commit": "2785dfb8a15a08d363bb8d50ca6179a7f72a2138"
   },
   {
     "name": "singularity-themes",
