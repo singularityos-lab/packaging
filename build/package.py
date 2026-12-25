@@ -8,11 +8,13 @@ dependencies. The others travel in singularity-libraries, in a private folder.
 """
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
@@ -206,9 +208,9 @@ class Packager:
 
     def run(self, names):
         chosen = names or sorted(self.shipped)
-        for name in chosen:
-            tree = self.trees / name
-            self.package(name, tree, self.dependencies(name, tree))
+        depends = {name: self.dependencies(name, self.trees / name) for name in chosen}
+        with ThreadPoolExecutor(os.cpu_count()) as pool:
+            list(pool.map(lambda name: self.package(name, self.trees / name, depends[name]), chosen))
         self.libraries()
         with tempfile.TemporaryDirectory() as empty:
             for name, about in CATALOG["packages"].items():
