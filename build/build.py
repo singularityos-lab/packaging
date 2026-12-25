@@ -131,8 +131,11 @@ class Builder:
 
     def toolkit(self, item, stage):
         libraries = self.prefix / PRIVATE.lstrip("/")
-        shutil.rmtree(libraries, ignore_errors=True)
-        libraries.mkdir(parents=True)
+        libraries.mkdir(parents=True, exist_ok=True)
+        previous = self.prefix / "toolkit.list"
+        if previous.exists():
+            for name in previous.read_text().split():
+                (libraries / name).unlink(missing_ok=True)
         trees = {}
         shutil.rmtree(self.toolkit_sources, ignore_errors=True)
         for repo, commit in item["repos"].items():
@@ -152,6 +155,7 @@ class Builder:
                 cwd=package)
             run("cp", "-a", f"{bundle}/lib/.", libraries)
             built.update(path.name for path in (bundle / "lib").glob("*.so*"))
+        previous.write_text("\n".join(sorted(built)))
         private = stage / PRIVATE.lstrip("/")
         private.mkdir(parents=True)
         for library in (libraries / name for name in sorted(built)):
