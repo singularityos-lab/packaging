@@ -1,0 +1,1285 @@
+[
+  {
+    "name": "singularity-system-core",
+    "kind": "commands",
+    "repo": "libsingularity",
+    "development": true
+  },
+  {
+    "name": "iride",
+    "kind": "commands",
+    "repo": "iride",
+    "development": true
+  },
+  {
+    "name": "singularity-toolkit",
+    "kind": "toolkit",
+    "repos": {
+      "sit": "",
+      "libsinty": ""
+    },
+    "packages": [
+      [
+        "sit",
+        "foundation/gio"
+      ],
+      [
+        "sit",
+        "foundation/sit"
+      ],
+      [
+        "libsinty",
+        "i18n"
+      ],
+      [
+        "libsinty",
+        "sinty"
+      ]
+    ]
+  },
+  {
+    "name": "singularity-loginui",
+    "repo": "singularity-loginui",
+    "development": true
+  },
+  {
+    "name": "labwc",
+    "kind": "commands",
+    "repo": "labwc"
+  },
+  {
+    "name": "singularity-shell",
+    "repo": "singularity-shell",
+    "options": [
+      "-Dbinary=false",
+      "-Diride=enabled"
+    ],
+    "members": [
+      {
+        "folder": "shell",
+        "output": "singularity-desktop",
+        "install": "usr/bin/singularity-desktop"
+      },
+      {
+        "folder": "keyboardreset",
+        "output": "singularity-keyboard-reset",
+        "install": "usr/bin/singularity-keyboard-reset"
+      },
+      {
+        "folder": "regionpicker",
+        "output": "singularity-region-picker",
+        "install": "usr/bin/singularity-region-picker"
+      },
+      {
+        "folder": "fancontrol",
+        "output": "singularity-fan-control",
+        "install": "usr/bin/singularity-fan-control"
+      },
+      {
+        "folder": "markup",
+        "output": "singularity-markup",
+        "install": "usr/bin/singularity-markup"
+      },
+      {
+        "folder": "profiles",
+        "output": "singularity-profiles",
+        "install": "usr/libexec/singularity-profiles"
+      },
+      {
+        "folder": "recorder",
+        "output": "singularity-recorder",
+        "install": "usr/bin/singularity-recorder"
+      }
+    ]
+  },
+  {
+    "name": "singularity-session",
+    "repo": "singularity-session",
+    "options": [
+      "-Dbinary=false"
+    ],
+    "members": [
+      {
+        "folder": ".",
+        "output": "singularity-session",
+        "install": "usr/bin/singularity-session"
+      }
+    ]
+  },
+  {
+    "name": "singularity-greeter",
+    "repo": "singularity-greeter"
+  },
+  {
+    "name": "singularity-themes",
+    "repo": "singularity-themes",
+    "options": [
+      "-Diride=enabled",
+      "-Dprerender=disabled"
+    ]
+  },
+  {
+    "name": "singularity-wallpapers",
+    "repo": "singularity-wallpapers"
+  },
+  {
+    "name": "xdg-desktop-portal-singularity",
+    "repo": "xdg-desktop-portal-singularity",
+    "members": [
+      {
+        "folder": "xdg-desktop-portal-singularity",
+        "output": "xdg-desktop-portal-singularity"
+      },
+      {
+        "folder": "singularity-screencast-chooser",
+        "output": "singularity-screencast-chooser"
+      },
+      {
+        "folder": "singularity-portal-consent",
+        "output": "singularity-portal-consent"
+      }
+    ],
+    "folder_option": "foundation_binaries"
+  },
+  {
+    "name": "singularity-polkit-agent",
+    "repo": "singularity-polkit-agent",
+    "members": [
+      {
+        "folder": "singularity-polkit-agent",
+        "output": "singularity-polkit-agent",
+        "option": "foundation_agent"
+      },
+      {
+        "folder": "singularity-polkit-auth-helper",
+        "output": "singularity-polkit-auth-helper",
+        "option": "foundation_helper"
+      }
+    ]
+  },
+  {
+    "name": "singularity-keyring",
+    "repo": "singularity-keyring",
+    "members": [
+      {
+        "folder": "singularity-keyring",
+        "output": "singularity-keyring",
+        "option": "foundation_binary"
+      }
+    ]
+  },
+  {
+    "name": "singularity-accounts",
+    "repo": "singularity-accounts",
+    "members": [
+      {
+        "folder": "singularity-accounts",
+        "output": "singularity-accounts"
+      },
+      {
+        "folder": "singularity-accounts-signin",
+        "output": "singularity-accounts-signin"
+      },
+      {
+        "folder": "singularity-cloud-mount",
+        "output": "singularity-cloud-mount"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ],
+    "folder_option": "foundation_binary_dir"
+  },
+  {
+    "name": "singularity-sharing",
+    "repo": "singularity-sharing",
+    "members": [
+      {
+        "folder": "sharing",
+        "output": "singularity-sharing",
+        "option": "foundation_binary"
+      }
+    ]
+  },
+  {
+    "name": "singularity-nearby",
+    "repo": "singularity-nearby",
+    "members": [
+      {
+        "folder": "nearby",
+        "output": "singularity-nearby",
+        "option": "foundation_binary"
+      }
+    ]
+  },
+  {
+    "name": "singularity-files",
+    "repo": "singularity-files",
+    "members": [
+      {
+        "folder": "singularity-files",
+        "output": "singularity-files",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "card",
+        "output": "libsingularity-files-card.so",
+        "option": "foundation_card"
+      },
+      {
+        "folder": "plugins/video-thumbnails",
+        "output": "libvideo-thumbnails.so",
+        "option": "foundation_video_thumbnails"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-edit",
+    "repo": "singularity-edit",
+    "members": [
+      {
+        "folder": "singularity-edit",
+        "output": "singularity-edit",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "singularity-edit-mcp",
+        "output": "singularity-edit-mcp",
+        "option": "foundation_mcp_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-leafs",
+    "repo": "singularity-leafs",
+    "members": [
+      {
+        "folder": "singularity-leafs",
+        "output": "singularity-leafs",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-store",
+    "repo": "singularity-store",
+    "members": [
+      {
+        "folder": "singularity-store",
+        "output": "singularity-store",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "singularity-store-updates",
+        "output": "singularity-store-updates",
+        "option": "foundation_updates_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-monitor",
+    "repo": "singularity-monitor",
+    "members": [
+      {
+        "folder": "singularity-monitor",
+        "output": "singularity-monitor",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "widget",
+        "output": "libsingularity-monitor-widget.so",
+        "option": "foundation_widget"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-disks",
+    "repo": "singularity-disks",
+    "members": [
+      {
+        "folder": "singularity-disks",
+        "output": "singularity-disks",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-help",
+    "repo": "singularity-help",
+    "members": [
+      {
+        "folder": "singularity-help",
+        "output": "singularity-help",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-calculator",
+    "repo": "singularity-calculator",
+    "members": [
+      {
+        "folder": "singularity-calculator",
+        "output": "singularity-calculator",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-clock",
+    "repo": "singularity-clock",
+    "members": [
+      {
+        "folder": "singularity-clock",
+        "output": "singularity-clock",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "widget",
+        "output": "libsingularity-clock-widget.so",
+        "option": "foundation_widget"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-photos",
+    "repo": "singularity-photos",
+    "members": [
+      {
+        "folder": "singularity-photos",
+        "output": "singularity-photos",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "widget",
+        "output": "libwidget.so",
+        "option": "foundation_widget"
+      },
+      {
+        "folder": "wallpapers",
+        "output": "libwallpapers.so",
+        "option": "foundation_wallpapers"
+      },
+      {
+        "folder": "sampletools",
+        "output": "libsampletools.so",
+        "option": "foundation_sample_tools"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-videos",
+    "repo": "singularity-videos",
+    "members": [
+      {
+        "folder": "singularity-videos",
+        "output": "singularity-videos",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "videos-recent",
+        "output": "libvideos-recent.so",
+        "option": "foundation_videos_recent"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-music",
+    "repo": "singularity-music",
+    "members": [
+      {
+        "folder": "singularity-music",
+        "output": "singularity-music",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "widget",
+        "output": "libwidget.so",
+        "option": "foundation_widget"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-calendar",
+    "repo": "singularity-calendar",
+    "members": [
+      {
+        "folder": "singularity-calendar",
+        "output": "singularity-calendar",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "widget",
+        "output": "libsingularity-calendar-widget.so",
+        "option": "foundation_widget"
+      },
+      {
+        "folder": "card",
+        "output": "libsingularity-calendar-card.so",
+        "option": "foundation_card"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-browser",
+    "repo": "singularity-browser",
+    "members": [
+      {
+        "folder": "singularity-browser",
+        "output": "singularity-browser",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "singularity-browser-mcp",
+        "output": "singularity-browser-mcp",
+        "option": "foundation_mcp"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-weather",
+    "repo": "singularity-weather",
+    "members": [
+      {
+        "folder": "singularity-weather",
+        "output": "singularity-weather",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "widget",
+        "output": "libsingularity-weather-widget.so",
+        "option": "foundation_widget"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-characters",
+    "repo": "singularity-characters",
+    "members": [
+      {
+        "folder": "singularity-characters",
+        "output": "singularity-characters",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "widget",
+        "output": "libsingularity-characters-widget.so",
+        "option": "foundation_widget"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-usage",
+    "repo": "singularity-usage",
+    "members": [
+      {
+        "folder": "singularity-usage",
+        "output": "singularity-usage",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "widget",
+        "output": "libsingularity-usage-widget.so",
+        "option": "foundation_widget"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-fonts",
+    "repo": "singularity-fonts",
+    "members": [
+      {
+        "folder": "singularity-fonts",
+        "output": "singularity-fonts",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "plugin",
+        "output": "libfont-previews.so",
+        "option": "foundation_font_previews"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-logs",
+    "repo": "singularity-logs",
+    "members": [
+      {
+        "folder": "singularity-logs",
+        "output": "singularity-logs",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "widget",
+        "output": "libsingularity-logs-widget.so",
+        "option": "foundation_widget"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-tour",
+    "repo": "singularity-tour",
+    "members": [
+      {
+        "folder": "singularity-tour",
+        "output": "singularity-tour",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "widget",
+        "output": "libsingularity-tour-widget.so",
+        "option": "foundation_widget"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-contacts",
+    "repo": "singularity-contacts",
+    "members": [
+      {
+        "folder": "singularity-contacts",
+        "output": "singularity-contacts",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "widget-module",
+        "output": "libwidget-module.so",
+        "option": "foundation_widget"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-maps",
+    "repo": "singularity-maps",
+    "members": [
+      {
+        "folder": "singularity-maps",
+        "output": "singularity-maps",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-camera",
+    "repo": "singularity-camera",
+    "members": [
+      {
+        "folder": "singularity-camera",
+        "output": "singularity-camera",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-connections",
+    "repo": "singularity-connections",
+    "members": [
+      {
+        "folder": "singularity-connections",
+        "output": "singularity-connections",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-scanner",
+    "repo": "singularity-scanner",
+    "members": [
+      {
+        "folder": "singularity-scanner",
+        "output": "singularity-scanner",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-passwords",
+    "repo": "singularity-passwords",
+    "members": [
+      {
+        "folder": "singularity-passwords",
+        "output": "singularity-passwords",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-lettere",
+    "repo": "singularity-lettere",
+    "members": [
+      {
+        "folder": "singularity-lettere",
+        "output": "singularity-lettere",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "card-module",
+        "output": "libcard-module.so",
+        "option": "foundation_card"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-messages",
+    "repo": "singularity-messages",
+    "members": [
+      {
+        "folder": "singularity-messages",
+        "output": "singularity-messages",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-backups",
+    "repo": "singularity-backups",
+    "members": [
+      {
+        "folder": "singularity-backups",
+        "output": "singularity-backups"
+      },
+      {
+        "folder": "singularity-backups-daemon",
+        "output": "singularity-backups-daemon"
+      },
+      {
+        "folder": "singularity-backups-system-helper",
+        "output": "singularity-backups-system-helper"
+      },
+      {
+        "folder": "singularity-backups-cpak",
+        "output": "singularity-backups-cpak"
+      },
+      {
+        "folder": "singularity-backups-cloud",
+        "output": "singularity-backups-cloud"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ],
+    "folder_option": "foundation_binaries"
+  },
+  {
+    "name": "singularity-printers",
+    "repo": "singularity-printers",
+    "members": [
+      {
+        "folder": "singularity-printers",
+        "output": "singularity-printers",
+        "option": "foundation_binary"
+      }
+    ]
+  },
+  {
+    "name": "singularity-nearby-app",
+    "repo": "singularity-nearby-app",
+    "members": [
+      {
+        "folder": "singularity-nearby-app",
+        "output": "singularity-nearby-app",
+        "option": "foundation_binary"
+      }
+    ]
+  },
+  {
+    "name": "singularity-notes",
+    "repo": "singularity-notes",
+    "members": [
+      {
+        "folder": "singularity-notes",
+        "output": "singularity-notes",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "card",
+        "output": "libcard.so",
+        "option": "foundation_card"
+      },
+      {
+        "folder": "widget",
+        "output": "libwidget.so",
+        "option": "foundation_widget"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-voice",
+    "repo": "singularity-voice",
+    "members": [
+      {
+        "folder": "singularity-voice",
+        "output": "singularity-voice",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-machines",
+    "repo": "singularity-machines",
+    "members": [
+      {
+        "folder": "singularity-machines",
+        "output": "singularity-machines",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-write",
+    "repo": "singularity-write",
+    "members": [
+      {
+        "folder": "singularity-write",
+        "output": "singularity-write",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "widget",
+        "output": "libwidget.so",
+        "option": "foundation_widget"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-git",
+    "repo": "singularity-git",
+    "members": [
+      {
+        "folder": "singularity-git",
+        "output": "singularity-git",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "widget",
+        "output": "libwidget.so",
+        "option": "foundation_widget"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-demo",
+    "repo": "singularity-demo",
+    "members": [
+      {
+        "folder": "singularity-demo",
+        "output": "singularity-demo",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-spreadsheet",
+    "repo": "singularity-spreadsheet",
+    "members": [
+      {
+        "folder": "singularity-spreadsheet",
+        "output": "singularity-spreadsheet",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "widget",
+        "output": "libwidget.so",
+        "option": "foundation_widget"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-radio",
+    "repo": "singularity-radio",
+    "members": [
+      {
+        "folder": "singularity-radio",
+        "output": "singularity-radio",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "widget",
+        "output": "libwidget.so",
+        "option": "foundation_widget"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-podcasts",
+    "repo": "singularity-podcasts",
+    "members": [
+      {
+        "folder": "singularity-podcasts",
+        "output": "singularity-podcasts",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "widget",
+        "output": "libwidget.so",
+        "option": "foundation_widget"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-news",
+    "repo": "singularity-news",
+    "members": [
+      {
+        "folder": "singularity-news",
+        "output": "singularity-news",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "widget",
+        "output": "libwidget.so",
+        "option": "foundation_widget"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-fediverse",
+    "repo": "singularity-fediverse",
+    "members": [
+      {
+        "folder": "singularity-fediverse",
+        "output": "singularity-fediverse",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "widget",
+        "output": "libwidget.so",
+        "option": "foundation_widget"
+      },
+      {
+        "folder": "plugin",
+        "output": "libplugin.so",
+        "option": "foundation_plugin"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-colorpicker",
+    "repo": "singularity-colorpicker",
+    "members": [
+      {
+        "folder": "singularity-colorpicker",
+        "output": "singularity-colorpicker",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-drivewriter",
+    "repo": "singularity-drivewriter",
+    "members": [
+      {
+        "folder": "singularity-drivewriter",
+        "output": "singularity-drivewriter",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-tasks",
+    "repo": "singularity-tasks",
+    "members": [
+      {
+        "folder": "singularity-tasks",
+        "output": "singularity-tasks",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "widget",
+        "output": "libwidget.so",
+        "option": "foundation_widget"
+      },
+      {
+        "folder": "plugin",
+        "output": "libplugin.so",
+        "option": "foundation_badge"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-translate",
+    "repo": "singularity-translate",
+    "members": [
+      {
+        "folder": "singularity-translate",
+        "output": "singularity-translate",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "singularity-translate-service",
+        "output": "singularity-translate-service",
+        "option": "foundation_service"
+      },
+      {
+        "folder": "widget",
+        "output": "libwidget.so",
+        "option": "foundation_widget"
+      },
+      {
+        "folder": "plugin",
+        "output": "libplugin.so",
+        "option": "foundation_tile"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-authenticator",
+    "repo": "singularity-authenticator",
+    "members": [
+      {
+        "folder": "singularity-authenticator",
+        "output": "singularity-authenticator",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-qrcodes",
+    "repo": "singularity-qrcodes",
+    "members": [
+      {
+        "folder": "singularity-qrcodes",
+        "output": "singularity-qrcodes",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-draw",
+    "repo": "singularity-draw",
+    "members": [
+      {
+        "folder": "singularity-draw",
+        "output": "singularity-draw",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-slides",
+    "repo": "singularity-slides",
+    "members": [
+      {
+        "folder": "singularity-slides",
+        "output": "singularity-slides",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-database",
+    "repo": "singularity-database",
+    "members": [
+      {
+        "folder": "singularity-database",
+        "output": "singularity-database",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-formula",
+    "repo": "singularity-formula",
+    "members": [
+      {
+        "folder": "singularity-formula",
+        "output": "singularity-formula",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-reader",
+    "repo": "singularity-reader",
+    "members": [
+      {
+        "folder": "singularity-reader",
+        "output": "singularity-reader",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "singularity-pdf",
+        "output": "singularity-pdf",
+        "option": "foundation_pdf"
+      },
+      {
+        "folder": "plugin",
+        "output": "libplugin.so",
+        "option": "foundation_thumbnails"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-publish",
+    "repo": "singularity-publish",
+    "members": [
+      {
+        "folder": "singularity-publish",
+        "output": "singularity-publish",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "publish-tool",
+        "output": "publish-tool",
+        "option": "foundation_tool_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-atelier",
+    "repo": "singularity-atelier",
+    "members": [
+      {
+        "folder": "singularity-atelier",
+        "output": "singularity-atelier",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "atelier-cut-list",
+        "output": "libatelier-cut-list.so",
+        "option": "foundation_plugin"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-vector",
+    "repo": "singularity-vector",
+    "members": [
+      {
+        "folder": "singularity-vector",
+        "output": "singularity-vector",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-montage",
+    "repo": "singularity-montage",
+    "members": [
+      {
+        "folder": "singularity-montage",
+        "output": "singularity-montage",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-wave",
+    "repo": "singularity-wave",
+    "members": [
+      {
+        "folder": "singularity-wave",
+        "output": "singularity-wave",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-keyframe",
+    "repo": "singularity-keyframe",
+    "members": [
+      {
+        "folder": "singularity-keyframe",
+        "output": "singularity-keyframe",
+        "option": "foundation_binary"
+      },
+      {
+        "folder": "singularity-keyframe-render",
+        "output": "singularity-keyframe-render",
+        "option": "foundation_render_binary"
+      },
+      {
+        "folder": "chromatic",
+        "output": "libchromatic.so",
+        "option": "foundation_chromatic"
+      },
+      {
+        "folder": "stream",
+        "output": "libstream.so",
+        "option": "foundation_stream"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  },
+  {
+    "name": "singularity-phone",
+    "repo": "singularity-phone",
+    "members": [
+      {
+        "folder": "singularity-phone",
+        "output": "singularity-phone",
+        "option": "foundation_binary"
+      }
+    ],
+    "options": [
+      "-Diride=enabled"
+    ]
+  }
+]

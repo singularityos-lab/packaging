@@ -1,0 +1,74 @@
+# The build runs on the oldest C library the packages support.
+FROM docker.io/library/debian:13
+
+ARG FOUNDATION_VERSION=1.7.0
+ARG ZIG_VERSION=0.16.0
+ARG GTK_VERSION=4.24.2
+ARG MESON_VERSION=1.13.1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential clang-19 lld-19 bison flex ninja-build pkg-config gettext git \
+    ca-certificates curl xz-utils zstd patchelf python3 file time cmake \
+    desktop-file-utils libglib2.0-dev-bin libxml2-utils gdk-pixbuf2.0-bin \
+    libarchive-dev libcairo2-dev libdisplay-info-dev libdrm-dev libegl-dev \
+    libepoxy-dev libfido2-dev libfontconfig-dev libfreetype-dev libfuse3-dev \
+    libgbm-dev libgcrypt20-dev libgdk-pixbuf-2.0-dev libgles-dev libglib2.0-dev \
+    libgnutls28-dev libgphoto2-dev libgstreamer1.0-dev \
+    libgstreamer-plugins-base1.0-dev libharfbuzz-dev libinput-dev libjpeg-dev \
+    libjson-glib-dev liblcms2-dev libliftoff-dev liblzma-dev libpam0g-dev \
+    libpango1.0-dev libpeas-2-dev libpipewire-0.3-dev libpixman-1-dev \
+    libpng-dev libpulse-dev librsvg2-dev libsane-dev libseat-dev libsecret-1-dev \
+    libsodium-dev libsqlite3-dev libssl-dev libtiff-dev libturbojpeg0-dev \
+    libudev-dev libvulkan-dev libwayland-dev libwebp-dev libxcb-composite0-dev \
+    libxcb-dri3-dev libxcb-ewmh-dev libxcb-icccm4-dev libxcb-present-dev \
+    libxcb-render-util0-dev libxcb-res0-dev libxcb-shm0-dev libxcb-xfixes0-dev \
+    libxcb-xinput-dev libxkbcommon-dev libxml2-dev libzstd-dev nettle-dev \
+    glslang-tools hwdata libgraphene-1.0-dev libxkbregistry-dev sassc \
+    libdrm-dev libxi-dev libxrandr-dev libxcursor-dev libxdamage-dev libxinerama-dev wayland-protocols xwayland zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir -p /opt/foundation /opt/zig /opt/meson \
+    && curl -fsSL "https://github.com/mesonbuild/meson/releases/download/${MESON_VERSION}/meson-${MESON_VERSION}.tar.gz" \
+       | tar xz --strip-components=1 -C /opt/meson \
+    && ln -s /opt/meson/meson.py /usr/local/bin/meson \
+    && curl -fsSL "https://github.com/mirkobrombin/foundation-lang/releases/download/v${FOUNDATION_VERSION}/foundation-${FOUNDATION_VERSION}-linux-x86_64.tar.gz" \
+       | tar xz --strip-components=1 -C /opt/foundation \
+    && curl -fsSL "https://ziglang.org/download/${ZIG_VERSION}/zig-x86_64-linux-${ZIG_VERSION}.tar.xz" \
+       | tar xJ --strip-components=1 -C /opt/zig \
+    && ln -s /opt/zig/zig /usr/local/bin/zig
+
+# Debian 13 ships older releases of these than the compositor needs.
+ENV COMPOSITOR_PREFIX=/opt/compositor
+RUN set -eu; mkdir /usr/src/deps; cd /usr/src/deps; \
+    export PKG_CONFIG_PATH=$COMPOSITOR_PREFIX/lib/pkgconfig:$COMPOSITOR_PREFIX/share/pkgconfig; \
+    add() { \
+        name=$1; url=$2; shift 2; mkdir "$name"; \
+        case $url in *.gz) z=z;; *) z=J;; esac; \
+        curl -fsSL "$url" | tar x$z --strip-components=1 -C "$name"; \
+        meson setup "$name/build" "$name" --prefix=$COMPOSITOR_PREFIX --libdir=lib \
+            --buildtype=release --default-library=static "$@"; \
+        ninja -C "$name/build" install; \
+    }; \
+    fd=https://gitlab.freedesktop.org; \
+    add wayland $fd/wayland/wayland/-/releases/1.24.0/downloads/wayland-1.24.0.tar.xz -Dtests=false -Ddocumentation=false; \
+    add protocols $fd/wayland/wayland-protocols/-/releases/1.47/downloads/wayland-protocols-1.47.tar.xz -Dtests=false; \
+    add drm https://dri.freedesktop.org/libdrm/libdrm-2.4.129.tar.xz -Dtests=false -Dman-pages=disabled; \
+    add pixman https://cairographics.org/releases/pixman-0.46.4.tar.xz -Dtests=disabled -Ddemos=disabled -Dgtk=disabled; \
+    add xkbcommon https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-1.8.1.tar.gz \
+        -Denable-x11=false -Denable-tools=false -Denable-docs=false -Denable-bash-completion=false \
+        -Dxkb-config-root=/usr/share/X11/xkb -Dx-locale-root=/usr/share/X11/locale; \
+    rm -rf /usr/src/deps
+
+# The icon compiler draws with a newer GTK than the base system has.
+RUN mkdir -p /usr/src/gtk \
+    && curl -fsSL "https://download.gnome.org/sources/gtk/${GTK_VERSION%.*}/gtk-${GTK_VERSION}.tar.xz" \
+       | tar xJ --strip-components=1 -C /usr/src/gtk \
+    && meson setup /usr/src/gtk/build /usr/src/gtk --prefix=/opt/gtk --libdir=lib \
+       --buildtype=release -Dx11-backend=false -Dbroadway-backend=false \
+       -Dmedia-gstreamer=disabled -Dprint-cups=disabled -Dvulkan=disabled \
+       -Dintrospection=disabled -Dbuild-demos=false -Dbuild-testsuite=false \
+       -Dbuild-examples=false -Dbuild-tests=false \
+    && ninja -C /usr/src/gtk/build install \
+    && rm -rf /usr/src/gtk
+
+ENV PATH=/opt/foundation/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
