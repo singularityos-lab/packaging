@@ -15,7 +15,7 @@ permissions:
   packages: read
 
 env:
-  BASE: singularity-system-core iride singularity-loginui singularity-toolkit
+  BASE: singularity-system-core iride singularity-toolkit singularity-loginui
 
 jobs:
   image:
