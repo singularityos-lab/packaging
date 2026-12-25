@@ -44,7 +44,7 @@ jobs:
         run: |
           echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker manifest inspect "$IMAGE" > /dev/null 2>&1 && exit 0
-          docker build -t "$IMAGE" build
+          docker build -t "$IMAGE" -f build/Containerfile build
           docker push "$IMAGE"
 
   base:
