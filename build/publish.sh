@@ -10,9 +10,18 @@ if [ "$1" = --prune ]; then
 fi
 format=$1
 folder=$2
+# The server sometimes answers that a release is missing while it is there.
+again() {
+    for pause in 5 20 60; do
+        "$@" && return
+        sleep "$pause"
+    done
+    "$@"
+}
 if [ -n "$prune" ]; then
-    gh release view "$format" --json assets --jq '.assets[].name' | while read -r name; do
-        [ -e "$folder/$name" ] || gh release delete-asset "$format" "$name" --yes
+    names=$(again gh release view "$format" --json assets --jq '.assets[].name')
+    for name in $names; do
+        [ -e "$folder/$name" ] || again gh release delete-asset "$format" "$name" --yes
     done
     exit 0
 fi
