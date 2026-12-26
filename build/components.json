@@ -126,7 +126,7 @@
         "install": "usr/bin/singularity-session"
       }
     ],
-    "commit": "53c96d684a03eba7e904f054dd29359e2f59ad65"
+    "commit": "3a13e7cf9746c7f968314c30d452d813ec8a26b9"
   },
   {
     "name": "singularity-greeter",
@@ -320,7 +320,7 @@
         "option": "foundation_binary"
       }
     ],
-    "commit": "6f5952faf3198eddc9cb8db75e610f2f464999b0"
+    "commit": "cb74a1a04db93f54379d1ad2b10f2495e747778c"
   },
   {
     "name": "singularity-files",
@@ -884,7 +884,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "10ce19a5ccc265f6d625f5ae6818434053bd0fb1",
+    "commit": "b30a9a134b3a3e789fbadbae5657b240f585d3fc",
     "tier": "core"
   },
   {
@@ -1448,7 +1448,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "f926195735cdd093e691cdf805e4ab365c60e798",
+    "commit": "c187cb4738588ca6f04aa38b618bbb7eb8aa6e38",
     "tier": "core"
   },
   {
@@ -1506,7 +1506,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "afc15c287c88174a3524cf64d3bd2f35bfdc4164",
+    "commit": "087f85a086b860456664b0b79830adaa89571fc9",
     "tier": "extra"
   },
   {
