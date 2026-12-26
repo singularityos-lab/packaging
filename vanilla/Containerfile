@@ -12,7 +12,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 COPY repository/install.sh /install.sh
 COPY vanilla/first-setup /first-setup
 RUN lpkg --unlock \
-    && sh /install.sh \
+    && SINTY_ACCEPT_RC=1 sh /install.sh \
     && sed -i "s#\"name\": *\"[^\"]*\"#\"name\": \"$IMAGE\"#; s#\"tag\": *\"[^\"]*\"#\"tag\": \"main\"#" /usr/share/abroot/abroot.json \
     && grep -q "\"$IMAGE\"" /usr/share/abroot/abroot.json \
     && install -m755 /first-setup/singularity-first-setup /usr/libexec/ \

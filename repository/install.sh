@@ -1,5 +1,6 @@
 #!/bin/sh
-# Add the Singularity repository to this system and install the desktop.
+# Add the Sinty repository to this system and install the desktop.
+# SINTY_ACCEPT_RC=1 accepts the notice below without asking.
 set -eu
 site=https://singularityos-lab.github.io/packaging
 packages=https://github.com/singularityos-lab/packaging/releases/download
@@ -8,6 +9,29 @@ fetch() {
     if command -v curl >/dev/null; then curl -fsSL "$1" -o "$2"; else xbps-fetch -o "$2" "$1"; fi
 }
 . /etc/os-release
+cat <<END
+
+  Sinty Desktop is a release candidate.
+
+  It is developed on Sinty OS and has had little testing on other systems.
+  On $PRETTY_NAME it can be slower than it should, and some parts of the
+  system may not work with it yet. Your current desktop stays installed.
+
+  Report problems at https://github.com/singularityos-lab/singularity-desktop/issues
+
+END
+if [ "${SINTY_ACCEPT_RC:-}" != 1 ]; then
+    if ! (: </dev/tty) 2>/dev/null; then
+        echo "no terminal to ask on: set SINTY_ACCEPT_RC=1 to accept" >&2
+        exit 1
+    fi
+    printf 'Install it? [y/N] ' >/dev/tty
+    read -r answer </dev/tty || answer=
+    case "$answer" in
+        [yY] | [yY][eE][sS]) ;;
+        *) echo "nothing was installed"; exit 1 ;;
+    esac
+fi
 case " $ID ${ID_LIKE:-} " in
     *" solus "*)
         export PYTHONIOENCODING=utf-8

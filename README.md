@@ -9,7 +9,10 @@ for Linux distributions, built from source, signed and published here.
 curl -fsSL https://singularityos-lab.github.io/packaging/install.sh | sudo sh
 ```
 
-The script adds the repository for your distribution and installs the
+The desktop is a release candidate, tested little outside Sinty OS: the script says so
+and asks before it changes anything. `sudo SINTY_ACCEPT_RC=1 sh` answers for you.
+
+It adds the repository for your distribution and installs the
 `singularity-desktop` package. Updates then arrive with the updates of the system.
 Log out, or restart, and pick Sinty in the login screen. A system without a
 login screen gets the one of Sinty.
