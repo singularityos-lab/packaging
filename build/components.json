@@ -17,9 +17,9 @@
     "name": "singularity-toolkit",
     "kind": "toolkit",
     "repos": {
-      "sit": "d085f27ea57567115d512a5e35f7cd3562c0839d",
-      "libsinty": "084505084053a23c8aca393aa3af5f98b5224cb5",
-      "singularity-draw": "32f9c543555fa255c77900950c646c82174cb3be"
+      "sit": "f539bbe77322adb28b5be834fc7f554b272ab39f",
+      "libsinty": "834d7d27fec9ffa78b02dbcbb24c7705c7dea44f",
+      "singularity-draw": "f2537845080e082c56091491724d904b6a0a6870"
     },
     "packages": [
       [
@@ -104,7 +104,7 @@
         "install": "usr/bin/singularity-recorder"
       }
     ],
-    "commit": "4df655efd941f1bae32e94d8ff15ac8d70e46fc8"
+    "commit": "031d2b48880183c7265da85a64251399480feb8f"
   },
   {
     "name": "singularity-plugins",
@@ -151,7 +151,7 @@
       "-Diride=enabled",
       "-Dprerender=disabled"
     ],
-    "commit": "47d9179f8fc6057d0c43537a023e74efb9a98e25"
+    "commit": "30a6affa95a349e949c92a06cffabe0ab9bd927b"
   },
   {
     "name": "singularity-wallpapers",
@@ -176,7 +176,7 @@
       }
     ],
     "folder_option": "foundation_binaries",
-    "commit": "28d803b08593d4d7f7020a584c3520979d4a4f7c"
+    "commit": "61cc2ab46098c641539804c2ab7d70c6e98e759e"
   },
   {
     "name": "sinty-speechd",
@@ -217,7 +217,7 @@
         "option": "foundation_helper"
       }
     ],
-    "commit": "b3ad6740724963816ed93f2a806ded2c1b4e199b"
+    "commit": "cea07091db338c7d3e71d5ffa966e303751fbc3c"
   },
   {
     "name": "singularity-keyring",
@@ -234,7 +234,7 @@
       "-Dpam_dir=/usr/lib/x86_64-linux-gnu/security",
       "-Dservice_dir=/usr/share/singularity/services"
     ],
-    "commit": "22efcfd843f9697b4dc2ec60afd9aba51df55286"
+    "commit": "29b9f1b40204b924bd8a22229146446ef057ec04"
   },
   {
     "name": "singularity-accounts",
@@ -257,7 +257,7 @@
       "-Diride=enabled"
     ],
     "folder_option": "foundation_binary_dir",
-    "commit": "2cba6fe5143f970b21323e69976690d7cfea7c7a"
+    "commit": "121bbc600fb4c881a0e2f31f36c810baeb71b659"
   },
   {
     "name": "singularity-sharing",
@@ -269,7 +269,7 @@
         "option": "foundation_binary"
       }
     ],
-    "commit": "25dee0d136c23471a12eecfe3564c4735914df18"
+    "commit": "77d7f3b1742c4a715b7e98cd97990a4cf5049e67"
   },
   {
     "name": "singularity-nearby",
@@ -281,7 +281,7 @@
         "option": "foundation_binary"
       }
     ],
-    "commit": "c6c88925ef91d1d5da0371e137ae50750413f4fb"
+    "commit": "6f5952faf3198eddc9cb8db75e610f2f464999b0"
   },
   {
     "name": "singularity-files",
@@ -306,7 +306,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "7ac6d0701527cc163f6634264d23ec36cf8689d4",
+    "commit": "da3e13ca430a60b224f09a93a28da4cc2f34ff09",
     "tier": "essential"
   },
   {
@@ -327,7 +327,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "654b76fc7ab4ae07e426f8235551d10a70b3931d",
+    "commit": "eddfd0abbd81a03bc964a6e760692077f06dea03",
     "tier": "essential"
   },
   {
@@ -343,7 +343,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "a710f4686142afb224a8ef7a4486367fcdbff84b",
+    "commit": "acdaff293b612dfc38654948da70cf8bb97999c0",
     "tier": "essential"
   },
   {
@@ -364,7 +364,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "5bd4f980975b6e2681f35a820c92e52cdc548f98",
+    "commit": "bf4d530a19e8bde53ac1c1be377f62fcdb660cd6",
     "tier": "essential"
   },
   {
@@ -385,7 +385,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "96d22d4486b45e2676514ec8f3e6e5e450aa54e1",
+    "commit": "a8cf29e11a0072288baa3a36719e05ed1eacf4b4",
     "tier": "essential"
   },
   {
@@ -401,7 +401,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "39e9728746435190ccdb4d887543143f0346be4c",
+    "commit": "40be01a45cce0af974b59c6ebcf4440993add318",
     "tier": "essential"
   },
   {
@@ -417,7 +417,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "1d814bea872262a1a8fcb4511f1b6645a5c16fcc",
+    "commit": "e54e749f0452fe72bb25446d6ab523d3d7eb21d7",
     "tier": "essential"
   },
   {
@@ -433,7 +433,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "7271f6bcf6e6fa401153bf7aef57da4703e6b80f",
+    "commit": "aa2bdeb9563bc44c9dd0d4769897f53c146c151b",
     "tier": "core"
   },
   {
@@ -454,7 +454,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "7a26ab55f488818ad989af6f554e294e60999fd7",
+    "commit": "9e342d869935d2a09b85b0b5d86d585fe9b30a62",
     "tier": "core"
   },
   {
@@ -485,7 +485,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "24dfa93260649fe3490c2c9c61472d73ddb05d0d",
+    "commit": "073388e73720584dd0c3d767f9d071425067661e",
     "tier": "core"
   },
   {
@@ -506,7 +506,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "a1deb2548c0232f4dca0023d57c0d31572586f96",
+    "commit": "cd3f78e0ee2191a02b7cde68fe92e1619e5d1e89",
     "tier": "core"
   },
   {
@@ -527,7 +527,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "46430ebef222d59ed4764e8907c585f983b1399d",
+    "commit": "38f65e31cd49fbf3f1f0fed4fa46ab23dbe6d155",
     "tier": "core"
   },
   {
@@ -587,7 +587,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "3e352e13c02edb38df7ee9112059776f3546fabc",
+    "commit": "f06f6b967e4ed66031b8b561ee5face3e8d18396",
     "tier": "core"
   },
   {
@@ -613,7 +613,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "b74c64ec86022630d4bdb3839279bbe558434655",
+    "commit": "e5108c5a5c148e0f16e0faa85c8b6eda32e02851",
     "tier": "core"
   },
   {
@@ -634,7 +634,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "32b4b10f47ee7261402fe4cb151bda044ba9a60a",
+    "commit": "3a0f7b977ddc4e8a82e35eae5a36ee4f8fd0131a",
     "tier": "core"
   },
   {
@@ -655,7 +655,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "0ae6898b67ae14559456fbfc86bbeda7bc8f5764",
+    "commit": "059428782b1e2cbfc478b52e0631c1055911c89a",
     "tier": "core"
   },
   {
@@ -676,7 +676,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "ad78c1bf3002472cce3e2ec51ec4ad44520966d5",
+    "commit": "64c1092b429df4eeb13a322c6cdd856677a7fe84",
     "tier": "core"
   },
   {
@@ -697,7 +697,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "d30c9e518aed98d5816723585a2031df60d9c418",
+    "commit": "e6685ad0537c2afcc9f349f775a44c37bfdee085",
     "tier": "core"
   },
   {
@@ -718,7 +718,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "01920af56c43a78ce964c7642690823b974fcf7d",
+    "commit": "6140f1f171c834a1c9cd7772af462d0ecd2100b7",
     "tier": "core"
   },
   {
@@ -739,7 +739,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "2738a6cca35e8bb3bda0276b5190bd02dc108888",
+    "commit": "0abea762e10d0a0e1a1a87222c3a103774555c6f",
     "tier": "core"
   },
   {
@@ -760,7 +760,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "d3e926c795b688f215e06a4bc3b47274306c359f",
+    "commit": "b7293898769808128f442a1229c828fbfd1663bb",
     "tier": "core"
   },
   {
@@ -781,7 +781,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "ff1390fbc34371411cd2bb25c43d7ed2dc1b6631",
+    "commit": "371f630667ba99bba5bbc59ae6c63dc7b61c8dbc",
     "tier": "core"
   },
   {
@@ -797,7 +797,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "6deb2edb6b0aac90f3ad9fe5aef474f0ae81e343",
+    "commit": "de16042042831c22d99f1f55098b283200c25753",
     "tier": "core"
   },
   {
@@ -813,7 +813,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "13a3613043f41e5dae3ec01664d0767ecb8240b4",
+    "commit": "1dc77ee506d243b10ebe0c0283a70c393402c1aa",
     "tier": "core"
   },
   {
@@ -829,7 +829,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "d6cff9e1e7c0c24d42c76157d881a787475b2054",
+    "commit": "4b2067cdc940dbee6977b658ed9eb108a2bf296a",
     "tier": "core"
   },
   {
@@ -845,7 +845,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "cd84614920ce1c6f60fff822bb50f2369cfe3d17",
+    "commit": "b0dc85559ea650d59623f6d3e1a948cb9f109911",
     "tier": "core"
   },
   {
@@ -861,7 +861,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "eb8b5b0c409cc93eb9da8ee101100b70b3e2af95",
+    "commit": "ec39aeeb3989c2f4a08731ff006eb1cc0300764a",
     "tier": "core"
   },
   {
@@ -882,7 +882,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "0d7a0b0643997af2008942e3acceec2dcd8f5d66",
+    "commit": "e44ca5c25705ee857aee96e9e154808bbb50a4b7",
     "tier": "core"
   },
   {
@@ -898,7 +898,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "1e6ddc0a519261d186010523b017f8a74343faa4",
+    "commit": "bb1fe8786920f680213a1b592ab931ba259630b0",
     "tier": "core"
   },
   {
@@ -930,7 +930,7 @@
       "-Diride=enabled"
     ],
     "folder_option": "foundation_binaries",
-    "commit": "2db3d1b1f629e8913d7f4e40ecb2897a91b7c7a1",
+    "commit": "6b70dc38c2d23f7a59658280f579bdb8634f3c0b",
     "tier": "core"
   },
   {
@@ -943,7 +943,7 @@
         "option": "foundation_binary"
       }
     ],
-    "commit": "774978d4f5dac592ae224e0d333e59bfe591a17e",
+    "commit": "20e690b514468bb331cc1f2905b093cb66d67487",
     "tier": "core"
   },
   {
@@ -956,7 +956,7 @@
         "option": "foundation_binary"
       }
     ],
-    "commit": "260788400e668161d067fa5d352b4d529c4ae1dc",
+    "commit": "46eb5bddf06608847f62a015349e121e7c418a51",
     "tier": "core"
   },
   {
@@ -982,7 +982,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "3abb7136a64ea5aa170deed8a8d46511b642f2de",
+    "commit": "c6bbd2dff9e199fc86f6c804d2dfb3975a15db67",
     "tier": "core"
   },
   {
@@ -998,7 +998,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "be9112f54a3a37645b13c1c74277ae0fa2d33879",
+    "commit": "289ecf66d7dd9fd9fdbef1c1c82a53431a3a4979",
     "tier": "core"
   },
   {
@@ -1014,7 +1014,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "a75d00464a58bd0c1656a7ec17b1bab61a3e3572",
+    "commit": "6be78b73b9333729dc8c2ec058a62763986abdf1",
     "tier": "core"
   },
   {
@@ -1035,7 +1035,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "536b8918ef769d94846d3f6b29296f5652fb864b",
+    "commit": "2c9ad8267337a2cb8576399a70d8b4605ddf04ed",
     "tier": "extra"
   },
   {
@@ -1056,7 +1056,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "efbcd83db3dcfe3b9c6c09e136e2ced0794add8a",
+    "commit": "eee7d299ec6df18d7ec3e6c3e0b70b04e2c91c05",
     "tier": "extra"
   },
   {
@@ -1072,7 +1072,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "5575fb640d92cf436f79220c5bef855b9b46c111",
+    "commit": "38dc75b06051443cc6d07b58c9283d61d690928d",
     "tier": "extra"
   },
   {
@@ -1093,7 +1093,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "fdeed25917fd77694615695c0fbe21222d4097c0",
+    "commit": "034952d5d1e2199b95dd17e325f7c44fcd4f44a3",
     "tier": "extra"
   },
   {
@@ -1114,7 +1114,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "84e03cad5db6188ba45b765d5a9debbba7b92f0d",
+    "commit": "354c49b34403efc21c6a5f2d99e16abb3c57f812",
     "tier": "extra"
   },
   {
@@ -1135,7 +1135,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "5cace079047d2b6b7e132ac426253e925298a7cc",
+    "commit": "24ff7da16d59cd5f6b876a0438dec74d0e9ea90e",
     "tier": "extra"
   },
   {
@@ -1156,7 +1156,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "68cb1adddab2effa1add5a2d4aa108bc7a6ab905",
+    "commit": "91427f543abccaeef1dda5ec144e85bff323232d",
     "tier": "extra"
   },
   {
@@ -1182,7 +1182,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "7375a63ee1ce090a4c3dc599c2220fdfa6b524f1",
+    "commit": "c8a9f9d01164f69ebcbdbbdff5dd72e34dbc54eb",
     "tier": "extra"
   },
   {
@@ -1198,7 +1198,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "cf5bb0f29fdab5326a229cb5a89593d198016a88",
+    "commit": "396448bb315b69c5b994ec29d716cd368e244c23",
     "tier": "extra"
   },
   {
@@ -1214,7 +1214,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "f0439cbe85a8c95394c811ef5248afd4e35c29bd",
+    "commit": "deba868d5ae8d8f30ff3c8159ae372dc2177a149",
     "tier": "extra"
   },
   {
@@ -1230,7 +1230,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "6c5461cd025e00978ce1e85b898d88a35c4bca86",
+    "commit": "e0dbdeb853a5ac55fd0164f95fd63bf330ce38e2",
     "tier": "extra"
   },
   {
@@ -1256,7 +1256,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "7da552719b59748881cdf3d359e672e95c7539b1",
+    "commit": "47a83912f5f4a2bc1cfdd1ce364ce038005f0402",
     "tier": "extra"
   },
   {
@@ -1287,7 +1287,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "f5aa056227485c5feffe0ff5be6c94f52ea6f7b4",
+    "commit": "26dfa80587dbcf012005d6af7e9299181f4b7112",
     "tier": "extra"
   },
   {
@@ -1303,7 +1303,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "b57a7e1b916966cab1b33495f4dbecd0dfbda692",
+    "commit": "6158ba33c32a5068ba2f535706ba75f0fb32231a",
     "tier": "extra"
   },
   {
@@ -1319,7 +1319,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "540510ce3b9982b087305ef830a87ddc7f7651ab",
+    "commit": "5891431efc13851d0754923f9e7711b1f8f26939",
     "tier": "extra"
   },
   {
@@ -1335,7 +1335,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "32f9c543555fa255c77900950c646c82174cb3be",
+    "commit": "f2537845080e082c56091491724d904b6a0a6870",
     "tier": "extra"
   },
   {
@@ -1351,7 +1351,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "95157bd56d0a8c5b3f71b7a09d20a14dfe5c6f0e",
+    "commit": "ebd8cb781c75259d203612f76f9e686ff907e681",
     "tier": "extra"
   },
   {
@@ -1367,7 +1367,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "a527bb3ea615fabe022b03c7a8206801eaf3120f",
+    "commit": "f3579eeeaa4ffe6df81d4e0930be792907cb876f",
     "tier": "extra"
   },
   {
@@ -1383,7 +1383,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "03462a73c5f978281372b8e231536b26bb03c7e0",
+    "commit": "97ce67f19ef8bde78ccacc95d43eaab5c050a536",
     "tier": "extra"
   },
   {
@@ -1409,7 +1409,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "71416e3cab9ce5839d77338f6a27eab1cb0729aa",
+    "commit": "28effbb5853d15df28c5d9c9f12eda6853c32b17",
     "tier": "core"
   },
   {
@@ -1430,7 +1430,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "e52a1ed2979b76e2c224ff887f1f1ca9a42c9306",
+    "commit": "5a70517d2c6167e68538428f57f7a07f265262e0",
     "tier": "extra"
   },
   {
@@ -1451,7 +1451,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "344f22ecf2bbbfdfb339034737d2e4bc65ec8251",
+    "commit": "01b6cf2f9354cd43f17fc61dedd4b36d636a9d25",
     "tier": "extra"
   },
   {
@@ -1467,7 +1467,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "b414fb71456063d91e2488b631c5d86229d0ef0a",
+    "commit": "bf47d224ad971a884b80e6dc7ca09bedb1ba9574",
     "tier": "extra"
   },
   {
@@ -1483,7 +1483,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "223aac4b4ad3c0541685eb5e843bcf2b17abafea",
+    "commit": "eb35b991006b4cb0c2f40b955706990544404fe1",
     "tier": "extra"
   },
   {
@@ -1499,7 +1499,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "9f56c5828ec68f13a7ed76a1163a86e4d6f58131",
+    "commit": "3ee7664dc515a1f037a37a853e138ee6692349d7",
     "tier": "extra"
   },
   {
@@ -1530,7 +1530,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "78ad4360999e7f71da368ad74cab8305726c3b23",
+    "commit": "a82457209097865f2728fcc4746e9bbf31b9d450",
     "tier": "extra"
   },
   {
@@ -1546,7 +1546,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "d4ac2c3412d59c90421047f21f01b77dbffee3ba",
+    "commit": "59a8425c7a13ef53e07b5064a2215c864fe99ce4",
     "tier": "extra"
   }
 ]
