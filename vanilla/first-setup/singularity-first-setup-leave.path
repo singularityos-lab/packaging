@@ -1,0 +1,5 @@
+[Unit]
+Description=End of the first setup of Vanilla OS
+
+[Path]
+PathExists=/etc/systemd/system/multi-user.target.wants/remove-first-setup-user.service

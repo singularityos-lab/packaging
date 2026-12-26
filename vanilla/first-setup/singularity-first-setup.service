@@ -1,0 +1,10 @@
+[Unit]
+Description=First setup of Vanilla OS
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/libexec/singularity-first-setup pending
+ExecStart=systemctl start --no-block gdm.service singularity-first-setup-leave.path
+
+[Install]
+WantedBy=graphical.target

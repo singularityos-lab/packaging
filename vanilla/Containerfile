@@ -10,10 +10,15 @@ LABEL org.opencontainers.image.title="vanilla-singularity" \
 ENV DEBIAN_FRONTEND=noninteractive
 
 COPY repository/install.sh /install.sh
+COPY vanilla/first-setup /first-setup
 RUN lpkg --unlock \
     && sh /install.sh \
     && sed -i "s#\"name\": *\"[^\"]*\"#\"name\": \"$IMAGE\"#; s#\"tag\": *\"[^\"]*\"#\"tag\": \"main\"#" /usr/share/abroot/abroot.json \
     && grep -q "\"$IMAGE\"" /usr/share/abroot/abroot.json \
+    && install -m755 /first-setup/singularity-first-setup /usr/libexec/ \
+    && install -m644 /first-setup/*.service /first-setup/*.path /usr/lib/systemd/system/ \
+    && install -Dm644 /first-setup/greeter.conf /usr/lib/systemd/system/singularity-greeter.service.d/first-setup.conf \
+    && systemctl enable singularity-first-setup.service \
     && apt-get clean \
-    && rm -rf /install.sh /tmp/* /var/tmp/* /var/lib/apt/lists/* \
+    && rm -rf /install.sh /first-setup /tmp/* /var/tmp/* /var/lib/apt/lists/* \
     && lpkg --lock

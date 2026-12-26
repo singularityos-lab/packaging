@@ -1,0 +1,7 @@
+[Unit]
+Description=Login screen of Singularity after the first setup
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/singularity-first-setup leave

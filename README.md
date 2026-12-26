@@ -33,6 +33,9 @@ On Vanilla OS the system is an image, so the desktop comes as one:
 pkexec abroot rebase ghcr.io/singularityos-lab/vanilla-singularity:main
 ```
 
+On a new computer, choose **Install Custom Image** in the installer of Vanilla OS and
+type `ghcr.io/singularityos-lab/vanilla-singularity:main`.
+
 `vanilla/Containerfile` adds the packages above to the image of Vanilla OS.
 
 `singularity-core` installs the desktop without applications. Each application has a

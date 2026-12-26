@@ -1,0 +1,21 @@
+#!/bin/sh
+# The first setup of Vanilla OS creates the account of the computer. It runs in GDM, as a
+# temporary user, so on a new installation GDM comes before the login screen of Singularity.
+finished=/etc/systemd/system/multi-user.target.wants/remove-first-setup-user.service
+
+pending() {
+    [ ! -e "$finished" ] && id vanilla >/dev/null 2>&1 && id -nG vanilla | grep -qw vanilla-first-setup
+}
+
+case "$1" in
+    pending) pending ;;
+    done) ! pending ;;
+    leave)
+        while loginctl list-sessions --no-legend | grep -qw vanilla; do sleep 1; done
+        systemctl stop gdm.service
+        loginctl terminate-user vanilla
+        while pgrep -u vanilla >/dev/null; do sleep 1; done
+        /usr/libexec/remove-first-setup-user
+        systemctl start singularity-greeter.service
+        ;;
+esac
