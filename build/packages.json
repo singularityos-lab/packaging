@@ -503,7 +503,7 @@
       "rpm": "rsms-inter-fonts",
       "archlinux": "inter-font",
       "solus": "font-inter-ttf",
-      "opensuse": "dejavu-fonts"
+      "opensuse": "inter-fonts"
     },
     "monospace": {
       "deb": "fonts-dejavu-mono",
@@ -614,6 +614,7 @@
       },
       "members": [
         "singularity-shell",
+        "singularity-plugins",
         "singularity-session",
         "singularity-greeter",
         "sinty-compositor",
@@ -662,7 +663,8 @@
       "description": "Panel, dock, overview, settings and lock screen of the Singularity desktop",
       "depends": [
         "singularity-desktop-data",
-        "singularity-themes"
+        "singularity-themes",
+        "singularity-plugins"
       ],
       "programs": [
         "network",
@@ -678,6 +680,12 @@
         "filesearch",
         "xresources"
       ]
+    },
+    "singularity-plugins": {
+      "description": "List of the plugins of the Singularity desktop"
+    },
+    "singularity-media-plugins": {
+      "description": "Online libraries for Music and Videos"
     },
     "singularity-session": {
       "description": "Session of the Singularity desktop",

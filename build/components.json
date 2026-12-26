@@ -18,7 +18,7 @@
     "kind": "toolkit",
     "repos": {
       "sit": "537b3e2e46b19c82438150c9d9f71b318fa6a6cd",
-      "libsinty": "fc47ad34dfe9816970312abe0d983f7a23322e52",
+      "libsinty": "8dae2da7dfaba548ee2f6833959c72b5c2858171",
       "singularity-draw": "15ad8b3dbbff048aed54a7ab11e905c57f803672"
     },
     "packages": [
@@ -37,6 +37,14 @@
       [
         "libsinty",
         "sinty"
+      ],
+      [
+        "libsinty",
+        "mediasources"
+      ],
+      [
+        "libsinty",
+        "messaging"
       ]
     ]
   },
@@ -96,7 +104,13 @@
         "install": "usr/bin/singularity-recorder"
       }
     ],
-    "commit": "54f7be7358b80358af72ea44d3f1fe6ca20cd17f"
+    "commit": "d7426ed937257339895a669b45a03d94a79512db"
+  },
+  {
+    "name": "singularity-plugins",
+    "kind": "commands",
+    "repo": "singularity-plugins",
+    "commit": "e3b960900f4f4017671c2d7a4044e84fde48db04"
   },
   {
     "name": "singularity-session",
@@ -517,6 +531,66 @@
     "tier": "core"
   },
   {
+    "name": "singularity-media-plugins",
+    "repo": "singularity-media-plugins",
+    "members": [
+      {
+        "folder": "jellyfin",
+        "output": "libmedia-jellyfin.so"
+      },
+      {
+        "folder": "subsonic",
+        "output": "libmedia-subsonic.so"
+      },
+      {
+        "folder": "listenbrainz",
+        "output": "libmedia-listenbrainz.so"
+      },
+      {
+        "folder": "lrclib",
+        "output": "libmedia-lrclib.so"
+      },
+      {
+        "folder": "musicbrainz",
+        "output": "libmedia-musicbrainz.so"
+      },
+      {
+        "folder": "spotify",
+        "output": "libmedia-spotify.so"
+      },
+      {
+        "folder": "nextcloud",
+        "output": "libmedia-nextcloud.so"
+      },
+      {
+        "folder": "dlna",
+        "output": "libmedia-dlna.so"
+      },
+      {
+        "folder": "librespot",
+        "output": "libmedia-librespot.so"
+      },
+      {
+        "folder": "videos/youtube",
+        "output": "libvideos-youtube.so"
+      },
+      {
+        "folder": "videos/peertube",
+        "output": "libvideos-peertube.so"
+      },
+      {
+        "folder": "videos/nextcloud",
+        "output": "libvideos-nextcloud.so"
+      }
+    ],
+    "folder_option": "foundation_plugins",
+    "options": [
+      "-Diride=enabled"
+    ],
+    "commit": "7ef6d4ed02317d2b4303a135b2ee300a3efe058f",
+    "tier": "core"
+  },
+  {
     "name": "singularity-calendar",
     "repo": "singularity-calendar",
     "members": [
@@ -623,7 +697,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "e20abf0cd54c5d3d05f5ba8116e410f5a51346f6",
+    "commit": "41359102ff41236252de5dd0cf05e10265eb0008",
     "tier": "core"
   },
   {
@@ -771,7 +845,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "c392c2e93faf72484823857c53f610be909ef711",
+    "commit": "3884d98703c1dfa898469988cfa52934f09a38f3",
     "tier": "core"
   },
   {
@@ -908,7 +982,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "7fed32506980375329e932650c88de1906226c54",
+    "commit": "e82bbd55e7da76e9e0c64d067576701699109192",
     "tier": "core"
   },
   {
@@ -1082,7 +1156,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "f59ff212c15f743603778baf0e0752e84de728c1",
+    "commit": "058e36b62936501de76bb0ff499750dc4b8b7a1f",
     "tier": "extra"
   },
   {
@@ -1277,7 +1351,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "195b10177a571d47d9015c0cc28565c60e9825b9",
+    "commit": "a72ef9ade52c98e985c8970f1edb5983c6b5b63a",
     "tier": "extra"
   },
   {
@@ -1393,7 +1467,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "0107846e22306268ae8c182899f43e16ec726c51",
+    "commit": "7d7349fd2ad5867e0662458a1a755dff981c6d68",
     "tier": "extra"
   },
   {
@@ -1425,7 +1499,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "9a53c26f03479c228eb54408023d4e5ba0bf1770",
+    "commit": "734ac29c44abc3185e7927c0f7ea988c4b64901e",
     "tier": "extra"
   },
   {

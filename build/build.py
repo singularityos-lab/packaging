@@ -185,12 +185,15 @@ class Builder:
             env={**env, "DESTDIR": str(stage)})
 
     def application(self, item, stage):
+        members = item.get("members", [])
+        if self.static and members and all(member["output"].endswith(".so") for member in members):
+            return
         tree = self.checkout(item["repo"], item.get("commit", "")) / item.get("folder", "")
         self.use_toolkit(tree)
         built = self.work / "programs" / item["name"]
         shutil.rmtree(built, ignore_errors=True)
         options = []
-        for member in item.get("members", []):
+        for member in members:
             # The program that loads a module has to share the toolkit with it.
             if self.static and member["output"].endswith(".so"):
                 continue

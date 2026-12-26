@@ -32,7 +32,12 @@ jobs:
         run: docker build --pull -t "$IMAGE" -f vanilla/Containerfile .
       - name: Check
         run: |
-          docker run --rm "$IMAGE" sh -c 'dpkg -s singularity-desktop | grep "^Status: install ok installed"'
+          docker run --rm "$IMAGE" sh -euc '
+              test -f /usr/share/wayland-sessions/singularity.desktop
+              for program in singularity-desktop singularity-session singularity-files; do
+                  path=$(command -v $program)
+                  if ldd "$path" | grep "not found"; then exit 1; fi
+              done'
       - name: Publish
         run: |
           echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin

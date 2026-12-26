@@ -68,9 +68,10 @@ def metadata(package, size):
     for tag, text in (("Date", package["date"]), ("Version", package["version"]),
                       ("Comment", "Automatic build"), ("Name", author), ("Email", address)):
         add(update, tag, text)
+    # eopkg takes a size of 0 for a missing one and refuses the package.
     for tag, text in (("BuildHost", "singularity"), ("Distribution", "Solus"),
                       ("DistributionRelease", "1"), ("Architecture", "x86_64"),
-                      ("InstalledSize", str(size)), ("PackageFormat", "1.2")):
+                      ("InstalledSize", str(max(size, 1))), ("PackageFormat", "1.2")):
         add(entry, tag, text)
     return root
 
