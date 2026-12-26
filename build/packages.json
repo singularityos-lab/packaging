@@ -173,7 +173,6 @@
       "archlinux": "libinput",
       "solus": "libinput"
     },
-    "libjpeg.so.62": {},
     "libjson-glib-1.0.so.0": {
       "deb": "libjson-glib-1.0-0",
       "archlinux": "json-glib",

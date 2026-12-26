@@ -6,10 +6,11 @@ ARG ZIG_VERSION=0.16.0
 ARG GTK_VERSION=4.24.2
 ARG MESON_VERSION=1.13.1
 ARG NFPM_VERSION=2.49.2
+ARG JPEG_VERSION=3.1.2
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential clang-19 lld-19 bison flex ninja-build pkg-config gettext git \
-    ca-certificates curl xz-utils zstd patchelf python3 file time cmake \
+    ca-certificates curl xz-utils zstd patchelf python3 file time cmake nasm \
     desktop-file-utils libglib2.0-dev-bin libxml2-utils gdk-pixbuf2.0-bin \
     libarchive-dev libcairo2-dev libdisplay-info-dev libdrm-dev libegl-dev \
     libepoxy-dev libfido2-dev libfontconfig-dev libfreetype-dev libfuse3-dev \
@@ -40,6 +41,19 @@ RUN mkdir -p /opt/foundation /opt/zig /opt/meson \
     && ln -s /opt/zig/zig /usr/local/bin/zig \
     && curl -fsSL "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/nfpm_${NFPM_VERSION}_Linux_x86_64.tar.gz" \
        | tar xz -C /usr/local/bin nfpm
+
+# Distributions disagree on the name and the version of this library, and one that
+# comes with the programs would hide the one the system libraries were built for.
+# It goes inside the programs instead, with none of its symbols visible.
+RUN set -eu; mkdir /usr/src/jpeg; cd /usr/src/jpeg; \
+    curl -fsSL "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/${JPEG_VERSION}/libjpeg-turbo-${JPEG_VERSION}.tar.gz" \
+        | tar xz --strip-components=1; \
+    cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Release -DENABLE_SHARED=OFF -DWITH_TURBOJPEG=OFF -DREQUIRE_SIMD=ON \
+        -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCMAKE_C_VISIBILITY_PRESET=hidden; \
+    ninja -C build jpeg-static; \
+    lib=/usr/lib/$(gcc -dumpmachine); \
+    cp build/libjpeg.a "$lib/libjpeg.a"; rm "$lib/libjpeg.so"; \
+    rm -rf /usr/src/jpeg
 
 # Debian 13 ships older releases of these than the compositor needs.
 ENV COMPOSITOR_PREFIX=/opt/compositor
