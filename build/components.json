@@ -104,7 +104,7 @@
         "install": "usr/bin/singularity-recorder"
       }
     ],
-    "commit": "59f848dbf0d48a2259a1c43ae8a353c173e57093"
+    "commit": "a831a7cc96356a8264b39350509d3001ffd2521c"
   },
   {
     "name": "singularity-plugins",
@@ -1490,7 +1490,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "d6aaca4391382be803d77168f4de044a8076aad3",
+    "commit": "c4de0e9ef5048878bd4386598e0a7792f0415ae8",
     "tier": "extra"
   },
   {
