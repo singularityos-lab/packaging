@@ -752,7 +752,10 @@
         "sinty-screen-reader",
         "singularity-gestures",
         "iride",
-        "singularity-toolkit"
+        "singularity-toolkit",
+        "sinty-hostname",
+        "sinty-locale",
+        "sinty-timedate"
       ]
     },
     "singularity-libraries": {
@@ -886,6 +889,27 @@
       "license": "LGPL-2.1-or-later",
       "programs": [
         "camera"
+      ]
+    },
+    "sinty-hostname": {
+      "description": "Hostname service of the Singularity desktop",
+      "license": "GPL-3.0-only",
+      "formats": [
+        "void"
+      ]
+    },
+    "sinty-locale": {
+      "description": "Language and keyboard service of the Singularity desktop",
+      "license": "GPL-3.0-only",
+      "formats": [
+        "void"
+      ]
+    },
+    "sinty-timedate": {
+      "description": "Date and time service of the Singularity desktop",
+      "license": "MIT",
+      "formats": [
+        "void"
       ]
     }
   }

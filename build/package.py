@@ -59,7 +59,9 @@ class Packager:
         self.date = f"{date.today():%Y-%m-%d}"
         self.format = arguments.format
         self.kind = KIND[self.format]
-        self.shipped = {tree.name for tree in self.trees.iterdir() if files(tree)}
+        self.shipped = {tree.name for tree in self.trees.iterdir() if files(tree)
+                        and self.format in CATALOG["packages"].get(tree.name, {}).get(
+                            "formats", [self.format])}
         self.owners = {}
         self.carried = {}
         for tree in sorted(self.trees.iterdir()):
