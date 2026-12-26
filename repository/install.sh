@@ -23,18 +23,18 @@ case " $ID ${ID_LIKE:-} " in
         ;;
     *" suse "* | *" opensuse "*)
         fetch "$site/singularity-opensuse.repo" /etc/zypp/repos.d/singularity.repo
-        zypper --non-interactive --gpg-auto-import-keys install singularity-desktop
+        zypper --non-interactive --gpg-auto-import-keys install --recommends singularity-desktop
         ;;
     *" fedora "*)
         fetch "$site/singularity-fedora.repo" /etc/yum.repos.d/singularity.repo
-        dnf install -y singularity-desktop
+        dnf install -y --setopt=install_weak_deps=True singularity-desktop
         ;;
     *" debian "* | *" ubuntu "*)
         mkdir -p /etc/apt/keyrings
         fetch "$site/singularity.asc" /etc/apt/keyrings/singularity.asc
         fetch "$site/singularity.sources" /etc/apt/sources.list.d/singularity.sources
         apt-get update
-        DEBIAN_FRONTEND=noninteractive apt-get install -y singularity-desktop
+        DEBIAN_FRONTEND=noninteractive apt-get install -y --install-recommends singularity-desktop
         ;;
     *)
         echo "$PRETTY_NAME: no packages for this distribution" >&2

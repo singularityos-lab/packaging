@@ -668,6 +668,7 @@
     "singularity-shell": {
       "description": "Panel, dock, overview, settings and lock screen of the Singularity desktop",
       "depends": [
+        "logo",
         "singularity-desktop-data",
         "singularity-themes",
         "singularity-plugins"
@@ -684,7 +685,6 @@
         "bluetooth",
         "realtime",
         "filesearch",
-        "logo",
         "xresources"
       ]
     },
