@@ -1,6 +1,6 @@
-# Singularity packages
+# Sinty packages
 
-Packages of [Singularity Desktop](https://github.com/singularityos-lab/singularity-desktop)
+Packages of [Sinty Desktop](https://github.com/singularityos-lab/singularity-desktop)
 for Linux distributions, built from source, signed and published here.
 
 ## Install
@@ -11,8 +11,8 @@ curl -fsSL https://singularityos-lab.github.io/packaging/install.sh | sudo sh
 
 The script adds the repository for your distribution and installs the
 `singularity-desktop` package. Updates then arrive with the updates of the system.
-Log out, or restart, and pick Singularity in the login screen. A system without a
-login screen gets the one of Singularity.
+Log out, or restart, and pick Sinty in the login screen. A system without a
+login screen gets the one of Sinty.
 
 On Solus every login screen excludes the others, so `singularity-greeter` stays a
 separate package there. Void comes without curl: install it first with
@@ -62,7 +62,7 @@ podman run --rm -v "$PWD:/s:ro" -v "$PWD/out:/out:ro" -v "$PWD/packages:/package
 
 `build/packages.json` holds the descriptions and dependencies, with the names each
 distribution gives them. Libraries whose name differs between distributions travel in
-`singularity-libraries`, in a folder only Singularity reads.
+`singularity-libraries`, in a folder only Sinty reads.
 
 The packages and indexes are signed with the key in `singularity.asc`.
 

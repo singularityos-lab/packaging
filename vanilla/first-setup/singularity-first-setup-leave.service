@@ -1,5 +1,5 @@
 [Unit]
-Description=Login screen of Singularity after the first setup
+Description=Login screen of Sinty after the first setup
 
 [Service]
 Type=oneshot

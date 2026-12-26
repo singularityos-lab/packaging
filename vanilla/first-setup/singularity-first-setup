@@ -1,6 +1,6 @@
 #!/bin/sh
 # The first setup of Vanilla OS creates the account of the computer. It runs in GDM, as a
-# temporary user, so on a new installation GDM comes before the login screen of Singularity.
+# temporary user, so on a new installation GDM comes before the login screen of Sinty.
 finished=/etc/systemd/system/multi-user.target.wants/remove-first-setup-user.service
 
 pending() {

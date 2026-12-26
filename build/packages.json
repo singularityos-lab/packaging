@@ -714,7 +714,7 @@
   },
   "packages": {
     "singularity-desktop": {
-      "description": "Singularity desktop with all its applications",
+      "description": "Sinty desktop with all its applications",
       "group": [
         "essential",
         "core",
@@ -725,7 +725,7 @@
       ]
     },
     "singularity-core": {
-      "description": "Singularity desktop without applications",
+      "description": "Sinty desktop without applications",
       "group": "system",
       "without": {
         "solus": [
@@ -759,23 +759,23 @@
       ]
     },
     "singularity-libraries": {
-      "description": "Libraries shared by the Singularity programs"
+      "description": "Libraries shared by the Sinty programs"
     },
     "singularity-toolkit": {
       "description": "sit and libsinty toolkits",
       "license": "LGPL-2.1-or-later"
     },
     "singularity-system-core": {
-      "description": "System library of the Singularity desktop"
+      "description": "System library of the Sinty desktop"
     },
     "iride": {
       "description": "Iride icon library and image loader"
     },
     "singularity-loginui": {
-      "description": "Login interface library of the Singularity desktop"
+      "description": "Login interface library of the Sinty desktop"
     },
     "sinty-compositor": {
-      "description": "Wayland compositor of the Singularity desktop",
+      "description": "Wayland compositor of the Sinty desktop",
       "license": "GPL-2.0-only",
       "programs": [
         "xwayland",
@@ -783,7 +783,7 @@
       ]
     },
     "singularity-shell": {
-      "description": "Panel, dock, overview, settings and lock screen of the Singularity desktop",
+      "description": "Panel, dock, overview, settings and lock screen of the Sinty desktop",
       "depends": [
         "singularity-desktop-data",
         "singularity-themes",
@@ -806,13 +806,13 @@
       ]
     },
     "singularity-plugins": {
-      "description": "List of the plugins of the Singularity desktop"
+      "description": "List of the plugins of the Sinty desktop"
     },
     "singularity-media-plugins": {
       "description": "Online libraries for Music and Videos"
     },
     "singularity-session": {
-      "description": "Session of the Singularity desktop",
+      "description": "Session of the Sinty desktop",
       "depends": [
         "sinty-compositor",
         "singularity-shell"
@@ -822,7 +822,7 @@
       ]
     },
     "singularity-greeter": {
-      "description": "Login screen of the Singularity desktop",
+      "description": "Login screen of the Sinty desktop",
       "depends": [
         "singularity-session"
       ],
@@ -831,51 +831,51 @@
       ]
     },
     "singularity-desktop-data": {
-      "description": "Settings, units and icons of the Singularity desktop"
+      "description": "Settings, units and icons of the Sinty desktop"
     },
     "singularity-splash": {
-      "description": "Splash of the Singularity session"
+      "description": "Splash of the Sinty session"
     },
     "singularity-themes": {
-      "description": "Icons, cursors and themes of the Singularity desktop"
+      "description": "Icons, cursors and themes of the Sinty desktop"
     },
     "singularity-wallpapers": {
-      "description": "Wallpapers of the Singularity desktop"
+      "description": "Wallpapers of the Sinty desktop"
     },
     "xdg-desktop-portal-singularity": {
-      "description": "Desktop portal of the Singularity desktop",
+      "description": "Desktop portal of the Sinty desktop",
       "programs": [
         "portal",
         "portal-gtk"
       ]
     },
     "singularity-polkit-agent": {
-      "description": "Authentication agent of the Singularity desktop",
+      "description": "Authentication agent of the Sinty desktop",
       "programs": [
         "polkit"
       ]
     },
     "singularity-keyring": {
-      "description": "Password keyring of the Singularity desktop"
+      "description": "Password keyring of the Sinty desktop"
     },
     "singularity-accounts": {
-      "description": "Online accounts of the Singularity desktop"
+      "description": "Online accounts of the Sinty desktop"
     },
     "singularity-sharing": {
-      "description": "File, screen and device sharing of the Singularity desktop"
+      "description": "File, screen and device sharing of the Sinty desktop"
     },
     "singularity-nearby": {
-      "description": "Nearby sharing of the Singularity desktop"
+      "description": "Nearby sharing of the Sinty desktop"
     },
     "sinty-speechd": {
-      "description": "Speech service of the Singularity desktop",
+      "description": "Speech service of the Sinty desktop",
       "license": "GPL-3.0-only",
       "programs": [
         "speech"
       ]
     },
     "sinty-screen-reader": {
-      "description": "Screen reader of the Singularity desktop",
+      "description": "Screen reader of the Sinty desktop",
       "license": "GPL-3.0-only",
       "depends": [
         "sinty-speechd"
@@ -885,28 +885,28 @@
       ]
     },
     "singularity-gestures": {
-      "description": "Hand control for the Singularity desktop",
+      "description": "Hand control for the Sinty desktop",
       "license": "LGPL-2.1-or-later",
       "programs": [
         "camera"
       ]
     },
     "sinty-hostname": {
-      "description": "Hostname service of the Singularity desktop",
+      "description": "Hostname service of the Sinty desktop",
       "license": "GPL-3.0-only",
       "formats": [
         "void"
       ]
     },
     "sinty-locale": {
-      "description": "Language and keyboard service of the Singularity desktop",
+      "description": "Language and keyboard service of the Sinty desktop",
       "license": "GPL-3.0-only",
       "formats": [
         "void"
       ]
     },
     "sinty-timedate": {
-      "description": "Date and time service of the Singularity desktop",
+      "description": "Date and time service of the Sinty desktop",
       "license": "MIT",
       "formats": [
         "void"
