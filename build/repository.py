@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Turn a folder of packages into a signed repository.
 
-usage: repository.py --format deb|fedora|opensuse|archlinux|solus --packages DIR --key ID
+usage: repository.py --format deb|fedora|opensuse|archlinux|solus|void --packages DIR --key ID
                      [--base URL --metadata DIR]
 
 The indexes land next to the packages. RPM indexes are a tree of their own: they
-go to --metadata, and point to the packages at --base.
+go to --metadata, and point to the packages at --base. For Void the key is an RSA
+private key in a file.
 """
 import argparse
 import hashlib
@@ -19,7 +20,7 @@ import eopkg
 
 NAME = "singularity"
 PATTERN = {"deb": "*.deb", "fedora": "*.rpm", "opensuse": "*.rpm",
-           "archlinux": "*.pkg.tar.zst", "solus": "*.eopkg"}
+           "archlinux": "*.pkg.tar.zst", "solus": "*.eopkg", "void": "*.xbps"}
 
 
 def run(*command, cwd=None):
@@ -96,6 +97,14 @@ class Repository:
             path.with_name(f"{name}.sha1sum").write_text(hashlib.sha1(content).hexdigest())
 
 
+    def void(self):
+        packages = [str(package) for package in self.packages]
+        run("xbps-rindex", "--add", *packages)
+        signer = ("--signedby", "Singularity OS <packages@sinty.dev>", "--privkey", self.key)
+        run("xbps-rindex", "--sign", *signer, str(self.folder))
+        run("xbps-rindex", "--sign-pkg", *signer, *packages)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--format", choices=PATTERN, required=True)
@@ -108,7 +117,8 @@ def main():
         parser.error("RPM repositories need --base and --metadata")
     repository = Repository(arguments)
     {"deb": repository.deb, "fedora": repository.rpm, "opensuse": repository.rpm,
-     "archlinux": repository.archlinux, "solus": repository.solus}[arguments.format]()
+     "archlinux": repository.archlinux, "solus": repository.solus,
+     "void": repository.void}[arguments.format]()
     print(f"{arguments.format}: {len(repository.packages)} packages")
 
 

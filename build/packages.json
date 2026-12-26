@@ -14,410 +14,491 @@
     "libarchive.so.13": {
       "deb": "libarchive13t64 | libarchive13",
       "archlinux": "libarchive",
-      "solus": "libarchive"
+      "solus": "libarchive",
+      "void": "libarchive"
     },
     "libbz2.so.1.0": {
       "deb": "libbz2-1.0",
       "fedora": null,
       "opensuse": null,
       "archlinux": "bzip2",
-      "solus": "bzip2"
+      "solus": "bzip2",
+      "void": null
     },
     "libcairo.so.2": {
       "deb": "libcairo2",
       "archlinux": "cairo",
-      "solus": "libcairo"
+      "solus": "libcairo",
+      "void": "cairo"
     },
     "libcrypto.so.3": {
       "deb": "libssl3t64",
       "archlinux": "openssl-3",
-      "solus": "openssl"
+      "solus": "openssl",
+      "void": "libcrypto3"
     },
     "libdrm.so.2": {
       "deb": "libdrm2",
       "archlinux": "libdrm",
-      "solus": "libdrm"
+      "solus": "libdrm",
+      "void": "libdrm"
     },
     "libEGL.so.1": {
       "deb": "libegl1",
       "archlinux": "libglvnd",
-      "solus": "libglvnd"
+      "solus": "libglvnd",
+      "void": "libglvnd"
     },
     "libepoxy.so.0": {
       "deb": "libepoxy0",
       "archlinux": "libepoxy",
-      "solus": "libepoxy"
+      "solus": "libepoxy",
+      "void": "libepoxy"
     },
     "libexif.so.12": {
       "deb": "libexif12",
       "archlinux": "libexif",
-      "solus": "libexif"
+      "solus": "libexif",
+      "void": "libexif"
     },
     "libffi.so.8": {
       "deb": "libffi8",
       "archlinux": "libffi",
-      "solus": "libffi"
+      "solus": "libffi",
+      "void": null
     },
     "libfido2.so.1": {
       "deb": "libfido2-1",
       "archlinux": "libfido2",
-      "solus": "libfido2"
+      "solus": "libfido2",
+      "void": "libfido2"
     },
     "libfontconfig.so.1": {
       "deb": "libfontconfig1",
       "archlinux": "fontconfig",
-      "solus": "fontconfig"
+      "solus": "fontconfig",
+      "void": "fontconfig"
     },
     "libfreetype.so.6": {
       "deb": "libfreetype6",
       "archlinux": "freetype2",
-      "solus": "freetype2"
+      "solus": "freetype2",
+      "void": "freetype"
     },
     "libfuse3.so.4": {
       "deb": "libfuse3-4",
       "archlinux": "fuse3",
-      "solus": "fuse"
+      "solus": "fuse",
+      "void": "fuse3"
     },
     "libgbm.so.1": {
       "deb": "libgbm1",
       "archlinux": "mesa",
-      "solus": "mesalib"
+      "solus": "mesalib",
+      "void": "libgbm"
     },
     "libgcrypt.so.20": {
       "deb": "libgcrypt20",
       "archlinux": "libgcrypt",
-      "solus": "libgcrypt"
+      "solus": "libgcrypt",
+      "void": "libgcrypt"
     },
     "libgdk_pixbuf-2.0.so.0": {
       "deb": "libgdk-pixbuf-2.0-0",
       "archlinux": "gdk-pixbuf2",
-      "solus": "gdk-pixbuf"
+      "solus": "gdk-pixbuf",
+      "void": "gdk-pixbuf"
     },
     "libgio-2.0.so.0": {
       "deb": "libglib2.0-0t64 | libglib2.0-0",
       "archlinux": "glib2",
-      "solus": "glib2"
+      "solus": "glib2",
+      "void": "glib"
     },
     "libGLESv2.so.2": {
       "deb": "libgles2",
       "archlinux": "libglvnd",
-      "solus": "libglvnd"
+      "solus": "libglvnd",
+      "void": "libglvnd"
     },
     "libglib-2.0.so.0": {
       "deb": "libglib2.0-0t64 | libglib2.0-0",
       "archlinux": "glib2",
-      "solus": "glib2"
+      "solus": "glib2",
+      "void": "glib"
     },
     "libgmodule-2.0.so.0": {
       "deb": "libglib2.0-0t64 | libglib2.0-0",
       "archlinux": "glib2",
-      "solus": "glib2"
+      "solus": "glib2",
+      "void": "glib"
     },
     "libgnutls.so.30": {
       "deb": "libgnutls30t64 | libgnutls30",
       "archlinux": "gnutls",
-      "solus": "libgnutls"
+      "solus": "libgnutls",
+      "void": "gnutls"
     },
     "libgobject-2.0.so.0": {
       "deb": "libglib2.0-0t64 | libglib2.0-0",
       "archlinux": "glib2",
-      "solus": "glib2"
+      "solus": "glib2",
+      "void": "glib"
     },
     "libgphoto2.so.6": {
       "deb": "libgphoto2-6t64",
       "archlinux": "libgphoto2",
-      "solus": "libgphoto2"
+      "solus": "libgphoto2",
+      "void": "libgphoto2"
     },
     "libgphoto2_port.so.12": {
       "deb": "libgphoto2-port12t64",
       "archlinux": "libgphoto2",
-      "solus": "libgphoto2"
+      "solus": "libgphoto2",
+      "void": "libgphoto2"
     },
     "libgstapp-1.0.so.0": {
       "deb": "libgstreamer-plugins-base1.0-0",
       "archlinux": "gst-plugins-base-libs",
-      "solus": "gstreamer-plugins-base"
+      "solus": "gstreamer-plugins-base",
+      "void": "gst-plugins-base1"
     },
     "libgstbase-1.0.so.0": {
       "deb": "libgstreamer1.0-0",
       "archlinux": "gstreamer",
-      "solus": "gstreamer"
+      "solus": "gstreamer",
+      "void": "gstreamer1"
     },
     "libgstreamer-1.0.so.0": {
       "deb": "libgstreamer1.0-0",
       "archlinux": "gstreamer",
-      "solus": "gstreamer"
+      "solus": "gstreamer",
+      "void": "gstreamer1"
     },
     "libgstvideo-1.0.so.0": {
       "deb": "libgstreamer-plugins-base1.0-0",
       "archlinux": "gst-plugins-base-libs",
-      "solus": "gstreamer-plugins-base"
+      "solus": "gstreamer-plugins-base",
+      "void": "gst-plugins-base1"
     },
     "libgthread-2.0.so.0": {
       "deb": "libglib2.0-0t64 | libglib2.0-0",
       "archlinux": "glib2",
-      "solus": "glib2"
+      "solus": "glib2",
+      "void": "glib"
     },
     "libharfbuzz-subset.so.0": {
       "deb": "libharfbuzz-subset0",
       "archlinux": "harfbuzz",
-      "solus": "harfbuzz"
+      "solus": "harfbuzz",
+      "void": "libharfbuzz"
     },
     "libharfbuzz.so.0": {
       "deb": "libharfbuzz0b",
       "archlinux": "harfbuzz",
-      "solus": "harfbuzz"
+      "solus": "harfbuzz",
+      "void": "libharfbuzz"
     },
     "libinput.so.10": {
       "deb": "libinput10",
       "archlinux": "libinput",
-      "solus": "libinput"
+      "solus": "libinput",
+      "void": "libinput"
     },
     "libjson-glib-1.0.so.0": {
       "deb": "libjson-glib-1.0-0",
       "archlinux": "json-glib",
-      "solus": "libjson-glib"
+      "solus": "libjson-glib",
+      "void": "json-glib"
     },
     "liblcms2.so.2": {
       "deb": "liblcms2-2",
       "archlinux": "lcms2",
-      "solus": "liblcms2"
+      "solus": "liblcms2",
+      "void": "lcms2"
     },
     "libliftoff.so.0": {
       "deb": "libliftoff0",
       "archlinux": "libliftoff",
-      "solus": "libliftoff"
+      "solus": "libliftoff",
+      "void": "libliftoff"
     },
     "libltdl.so.7": {
       "deb": "libltdl7",
       "archlinux": "libtool",
-      "solus": "libtool"
+      "solus": "libtool",
+      "void": "libltdl"
     },
     "liblzma.so.5": {
       "deb": "liblzma5",
       "archlinux": "xz",
-      "solus": "xz"
+      "solus": "xz",
+      "void": "liblzma"
     },
     "libnettle.so.8": {
       "deb": "libnettle8t64",
       "opensuse": null,
       "archlinux": "nettle3",
-      "solus": "libnettle"
+      "solus": "libnettle",
+      "void": "nettle"
     },
     "liborc-0.4.so.0": {
       "deb": "liborc-0.4-0t64",
       "archlinux": "orc",
-      "solus": "orc"
+      "solus": "orc",
+      "void": "orc"
     },
     "libpam.so.0": {
       "deb": "libpam0g",
       "archlinux": "pam",
-      "solus": "pam"
+      "solus": "pam",
+      "void": "pam-libs"
     },
     "libpango-1.0.so.0": {
       "deb": "libpango-1.0-0",
       "archlinux": "pango",
-      "solus": "pango"
+      "solus": "pango",
+      "void": "pango"
     },
     "libpangocairo-1.0.so.0": {
       "deb": "libpangocairo-1.0-0",
       "archlinux": "pango",
-      "solus": "pango"
+      "solus": "pango",
+      "void": "pango"
     },
     "libpangoft2-1.0.so.0": {
       "deb": "libpangoft2-1.0-0",
       "archlinux": "pango",
-      "solus": "pango"
+      "solus": "pango",
+      "void": "pango"
     },
     "libpeas-2.so.0": {
       "deb": "libpeas-2-0",
       "archlinux": "libpeas-2",
-      "solus": "libpeas-2"
+      "solus": "libpeas-2",
+      "void": "libpeas2"
     },
     "libpipewire-0.3.so.0": {
       "deb": "libpipewire-0.3-0t64 | libpipewire-0.3-0",
       "archlinux": "libpipewire",
-      "solus": "pipewire"
+      "solus": "pipewire",
+      "void": "libpipewire"
     },
     "libpixman-1.so.0": {
       "deb": "libpixman-1-0",
       "archlinux": "pixman",
-      "solus": "pixman"
+      "solus": "pixman",
+      "void": "pixman"
     },
     "libpng16.so.16": {
       "deb": "libpng16-16t64 | libpng16-16",
       "archlinux": "libpng",
-      "solus": "libpng"
+      "solus": "libpng",
+      "void": "libpng"
     },
     "libpulse.so.0": {
       "deb": "libpulse0",
       "archlinux": "libpulse",
-      "solus": "pulseaudio"
+      "solus": "pulseaudio",
+      "void": "libpulseaudio"
     },
     "librsvg-2.so.2": {
       "deb": "librsvg2-2",
       "archlinux": "librsvg",
-      "solus": "librsvg"
+      "solus": "librsvg",
+      "void": "librsvg"
     },
     "libsane.so.1": {
       "deb": "libsane1",
       "archlinux": "sane",
-      "solus": "sane-backends"
+      "solus": "sane-backends",
+      "void": "libsane"
     },
     "libseat.so.1": {
       "deb": "libseat1",
       "archlinux": "seatd",
-      "solus": "seatd"
+      "solus": "seatd",
+      "void": "libseat"
     },
     "libsecret-1.so.0": {
       "deb": "libsecret-1-0",
       "archlinux": "libsecret",
-      "solus": "libsecret"
+      "solus": "libsecret",
+      "void": "libsecret"
     },
     "libsqlite3.so.0": {
       "deb": "libsqlite3-0",
       "archlinux": "sqlite",
-      "solus": "sqlite3"
+      "solus": "sqlite3",
+      "void": "sqlite"
     },
     "libssl.so.3": {
       "deb": "libssl3t64",
       "archlinux": "openssl-3",
-      "solus": "openssl"
+      "solus": "openssl",
+      "void": "libssl3"
     },
     "libsystemd.so.0": {
       "deb": "libsystemd0",
       "archlinux": "systemd-libs",
-      "solus": "systemd"
+      "solus": "systemd",
+      "void": null
     },
     "libtiff.so.6": {
       "deb": "libtiff6",
       "archlinux": "libtiff",
-      "solus": "libtiff"
+      "solus": "libtiff",
+      "void": "tiff"
     },
     "libturbojpeg.so.0": {
       "deb": "libturbojpeg0 | libturbojpeg",
       "archlinux": "libjpeg-turbo",
-      "solus": "libjpeg-turbo"
+      "solus": "libjpeg-turbo",
+      "void": "libjpeg-turbo"
     },
     "libudev.so.1": {
       "deb": "libudev1",
       "archlinux": "systemd-libs",
-      "solus": "systemd"
+      "solus": "systemd",
+      "void": "eudev-libudev"
     },
     "libvulkan.so.1": {
       "deb": "libvulkan1",
       "archlinux": "vulkan-icd-loader",
-      "solus": "vulkan"
+      "solus": "vulkan",
+      "void": "vulkan-loader"
     },
     "libwayland-client.so.0": {
       "deb": "libwayland-client0",
       "archlinux": "wayland",
-      "solus": "wayland"
+      "solus": "wayland",
+      "void": "wayland"
     },
     "libwayland-cursor.so.0": {
       "deb": "libwayland-cursor0",
       "archlinux": "wayland",
-      "solus": "wayland"
+      "solus": "wayland",
+      "void": "wayland"
     },
     "libwayland-egl.so.1": {
       "deb": "libwayland-egl1",
       "archlinux": "wayland",
-      "solus": "wayland"
+      "solus": "wayland",
+      "void": "wayland"
     },
     "libwayland-server.so.0": {
       "deb": "libwayland-server0",
       "archlinux": "wayland",
-      "solus": "wayland"
+      "solus": "wayland",
+      "void": "wayland"
     },
     "libwebp.so.7": {
       "deb": "libwebp7",
       "archlinux": "libwebp",
-      "solus": "libwebp"
+      "solus": "libwebp",
+      "void": "libwebp"
     },
     "libwebpdemux.so.2": {
       "deb": "libwebpdemux2",
       "archlinux": "libwebp",
-      "solus": "libwebp"
+      "solus": "libwebp",
+      "void": "libwebp"
     },
     "libwebpmux.so.3": {
       "deb": "libwebpmux3",
       "archlinux": "libwebp",
-      "solus": "libwebp"
+      "solus": "libwebp",
+      "void": "libwebp"
     },
     "libxcb-composite.so.0": {
       "deb": "libxcb-composite0",
       "archlinux": "libxcb",
-      "solus": "libxcb"
+      "solus": "libxcb",
+      "void": "libxcb"
     },
     "libxcb-dri3.so.0": {
       "deb": "libxcb-dri3-0",
       "archlinux": "libxcb",
-      "solus": "libxcb"
+      "solus": "libxcb",
+      "void": "libxcb"
     },
     "libxcb-ewmh.so.2": {
       "deb": "libxcb-ewmh2",
       "archlinux": "xcb-util-wm",
-      "solus": "xcb-util-wm"
+      "solus": "xcb-util-wm",
+      "void": "xcb-util-wm"
     },
     "libxcb-icccm.so.4": {
       "deb": "libxcb-icccm4",
       "archlinux": "xcb-util-wm",
-      "solus": "xcb-util-wm"
+      "solus": "xcb-util-wm",
+      "void": "xcb-util-wm"
     },
     "libxcb-present.so.0": {
       "deb": "libxcb-present0",
       "archlinux": "libxcb",
-      "solus": "libxcb"
+      "solus": "libxcb",
+      "void": "libxcb"
     },
     "libxcb-render.so.0": {
       "deb": "libxcb-render0",
       "archlinux": "libxcb",
-      "solus": "libxcb"
+      "solus": "libxcb",
+      "void": "libxcb"
     },
     "libxcb-res.so.0": {
       "deb": "libxcb-res0",
       "archlinux": "libxcb",
-      "solus": "libxcb"
+      "solus": "libxcb",
+      "void": "libxcb"
     },
     "libxcb-shm.so.0": {
       "deb": "libxcb-shm0",
       "archlinux": "libxcb",
-      "solus": "libxcb"
+      "solus": "libxcb",
+      "void": "libxcb"
     },
     "libxcb-xfixes.so.0": {
       "deb": "libxcb-xfixes0",
       "archlinux": "libxcb",
-      "solus": "libxcb"
+      "solus": "libxcb",
+      "void": "libxcb"
     },
     "libxcb-xinput.so.0": {
       "deb": "libxcb-xinput0",
       "archlinux": "libxcb",
-      "solus": "libxcb"
+      "solus": "libxcb",
+      "void": "libxcb"
     },
     "libxcb.so.1": {
       "deb": "libxcb1",
       "archlinux": "libxcb",
-      "solus": "libxcb"
+      "solus": "libxcb",
+      "void": "libxcb"
     },
     "libxkbcommon.so.0": {
       "deb": "libxkbcommon0",
       "archlinux": "libxkbcommon",
-      "solus": "libxkbcommon"
+      "solus": "libxkbcommon",
+      "void": "libxkbcommon"
     },
     "libxml2.so.2": {
       "opensuse": null,
       "archlinux": "libxml2-legacy",
-      "solus": "libxml2"
+      "solus": "libxml2",
+      "void": "libxml2"
     },
     "libz.so.1": {
       "deb": "zlib1g",
       "archlinux": "zlib",
-      "solus": "zlib"
+      "solus": "zlib",
+      "void": "zlib"
     },
     "libzstd.so.1": {
       "deb": "libzstd1",
       "archlinux": "zstd",
-      "solus": "zstd"
+      "solus": "zstd",
+      "void": "libzstd"
     }
   },
   "programs": {
@@ -425,44 +506,51 @@
       "deb": "xdg-desktop-portal",
       "rpm": "xdg-desktop-portal",
       "archlinux": "xdg-desktop-portal",
-      "solus": "xdg-desktop-portal"
+      "solus": "xdg-desktop-portal",
+      "void": "xdg-desktop-portal"
     },
     "portal-gtk": {
       "deb": "xdg-desktop-portal-gtk",
       "rpm": "xdg-desktop-portal-gtk",
       "archlinux": "xdg-desktop-portal-gtk",
-      "solus": "xdg-desktop-portal-gtk"
+      "solus": "xdg-desktop-portal-gtk",
+      "void": "xdg-desktop-portal-gtk"
     },
     "xwayland": {
       "deb": "xwayland",
       "rpm": "xorg-x11-server-Xwayland",
       "archlinux": "xorg-xwayland",
       "solus": "xorg-xwayland",
-      "opensuse": "xwayland"
+      "opensuse": "xwayland",
+      "void": "xorg-server-xwayland"
     },
     "greetd": {
       "deb": "greetd",
       "rpm": "greetd",
       "archlinux": "greetd",
-      "solus": "greetd"
+      "solus": "greetd",
+      "void": "greetd"
     },
     "network": {
       "deb": "network-manager",
       "rpm": "NetworkManager",
       "archlinux": "networkmanager",
-      "solus": "network-manager"
+      "solus": "network-manager",
+      "void": "NetworkManager"
     },
     "upower": {
       "deb": "upower",
       "rpm": "upower",
       "archlinux": "upower",
-      "solus": "upower"
+      "solus": "upower",
+      "void": "upower"
     },
     "polkit": {
       "deb": "polkitd | policykit-1",
       "rpm": "polkit",
       "archlinux": "polkit",
-      "solus": "polkit"
+      "solus": "polkit",
+      "void": "polkit"
     },
     "audio": {
       "deb": [
@@ -483,33 +571,41 @@
       "solus": [
         "pipewire",
         "wireplumber"
+      ],
+      "void": [
+        "pipewire",
+        "wireplumber"
       ]
     },
     "accounts": {
       "deb": "accountsservice",
       "rpm": "accountsservice",
       "archlinux": "accountsservice",
-      "solus": "accountsservice"
+      "solus": "accountsservice",
+      "void": "accountsservice"
     },
     "bluetooth": {
       "deb": "bluez",
       "rpm": "bluez",
       "archlinux": "bluez",
-      "solus": "bluez"
+      "solus": "bluez",
+      "void": "bluez"
     },
     "fonts": {
       "deb": "fonts-inter | fonts-dejavu-core",
       "rpm": "rsms-inter-fonts",
       "archlinux": "inter-font",
       "solus": "font-inter-ttf",
-      "opensuse": "inter-fonts"
+      "opensuse": "inter-fonts",
+      "void": "font-inter"
     },
     "monospace": {
       "deb": "fonts-dejavu-mono",
       "rpm": "dejavu-sans-mono-fonts",
       "archlinux": "ttf-dejavu",
       "solus": "dejavu-fonts-ttf",
-      "opensuse": "dejavu-fonts"
+      "opensuse": "dejavu-fonts",
+      "void": "dejavu-fonts-ttf"
     },
     "graphics": {
       "deb": [
@@ -529,6 +625,10 @@
       ],
       "opensuse": [
         "Mesa-dri"
+      ],
+      "void": [
+        "mesa-dri",
+        "mesa-vulkan-lavapipe"
       ]
     },
     "session": {
@@ -536,31 +636,39 @@
       "rpm": "dbus",
       "archlinux": "dbus",
       "solus": "dbus",
-      "opensuse": "dbus-1"
+      "opensuse": "dbus-1",
+      "void": [
+        "dbus",
+        "elogind"
+      ]
     },
     "realtime": {
       "deb": "rtkit",
       "rpm": "rtkit",
       "archlinux": "rtkit",
-      "solus": "rtkit"
+      "solus": "rtkit",
+      "void": "rtkit"
     },
     "filesearch": {
       "deb": "localsearch",
       "rpm": "localsearch",
       "archlinux": "localsearch",
-      "solus": "localsearch"
+      "solus": "localsearch",
+      "void": "localsearch"
     },
     "xresources": {
       "deb": "x11-xserver-utils",
       "rpm": "xrdb",
       "archlinux": "xorg-xrdb",
-      "solus": "xrdb"
+      "solus": "xrdb",
+      "void": "xrdb"
     },
     "speech": {
       "deb": "espeak-ng",
       "rpm": "espeak-ng",
       "archlinux": "espeak-ng",
-      "solus": "espeak-ng"
+      "solus": "espeak-ng",
+      "void": "espeak-ng"
     },
     "camera": {
       "deb": [
@@ -582,20 +690,26 @@
       "opensuse": [
         "gstreamer-plugins-base",
         "gstreamer-plugins-good"
+      ],
+      "void": [
+        "gst-plugins-base1",
+        "gst-plugins-good1"
       ]
     },
     "accessibility": {
       "deb": "at-spi2-core",
       "rpm": "at-spi2-core",
       "archlinux": "at-spi2-core",
-      "solus": "at-spi2"
+      "solus": "at-spi2",
+      "void": "at-spi2-core"
     },
     "logo": {
       "deb": [],
       "rpm": "system-logos",
       "archlinux": [],
       "solus": [],
-      "opensuse": "distribution-logos-openSUSE-icons"
+      "opensuse": "distribution-logos-openSUSE-icons",
+      "void": "void-artwork"
     }
   },
   "packages": {

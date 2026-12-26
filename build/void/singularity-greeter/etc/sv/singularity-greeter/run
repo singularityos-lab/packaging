@@ -1,0 +1,6 @@
+#!/bin/sh
+exec 2>&1
+# The first text console keeps its terminal: the login screen has one of its own.
+sed 's/^vt = .*/vt = 7/' /usr/share/singularity/greetd.toml > /run/singularity-greeter.toml
+sv check dbus elogind >/dev/null || exit 1
+exec greetd --config /run/singularity-greeter.toml

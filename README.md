@@ -15,7 +15,8 @@ Log out, or restart, and pick Singularity in the login screen. A system without 
 login screen gets the one of Singularity.
 
 On Solus every login screen excludes the others, so `singularity-greeter` stays a
-separate package there.
+separate package there. Void comes without curl: install it first with
+`xbps-install -S curl`.
 
 | Distribution | Repository |
 | --- | --- |
@@ -24,6 +25,7 @@ separate package there.
 | openSUSE Tumbleweed | `opensuse` |
 | Arch Linux | `archlinux` |
 | Solus | `solus` |
+| Void Linux (glibc) | `void` |
 
 All packages are for x86-64.
 

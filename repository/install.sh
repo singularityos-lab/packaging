@@ -4,7 +4,9 @@ set -eu
 site=https://singularityos-lab.github.io/packaging
 packages=https://github.com/singularityos-lab/packaging/releases/download
 [ "$(id -u)" = 0 ] || { echo "run this as root" >&2; exit 1; }
-fetch() { curl -fsSL "$1" -o "$2"; }
+fetch() {
+    if command -v curl >/dev/null; then curl -fsSL "$1" -o "$2"; else xbps-fetch -o "$2" "$1"; fi
+}
 . /etc/os-release
 case " $ID ${ID_LIKE:-} " in
     *" solus "*)
@@ -20,6 +22,13 @@ case " $ID ${ID_LIKE:-} " in
         grep -q '^\[singularity\]' /etc/pacman.conf ||
             printf '\n[singularity]\nServer = %s\n' "$packages/archlinux" >> /etc/pacman.conf
         pacman -Syu --noconfirm singularity-desktop
+        ;;
+    *" void "*)
+        fetch "$site/singularity-void.plist" /var/db/xbps/keys/42:92:6d:30:04:39:a5:6e:91:5e:e6:ae:7e:26:09:db.plist
+        echo "repository=$packages/void" > /etc/xbps.d/singularity.conf
+        xbps-install -Syu xbps
+        xbps-install -Syu
+        xbps-install -y singularity-desktop
         ;;
     *" suse "* | *" opensuse "*)
         fetch "$site/singularity-opensuse.repo" /etc/zypp/repos.d/singularity.repo

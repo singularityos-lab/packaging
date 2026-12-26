@@ -32,7 +32,7 @@ indexes=
 packages=
 for path in "$folder"/*; do
     case ${path##*/} in
-        *.deb | *.rpm | *.pkg.tar.zst | *.pkg.tar.zst.sig | *.eopkg) packages="$packages $path" ;;
+        *.deb | *.rpm | *.pkg.tar.zst | *.pkg.tar.zst.sig | *.eopkg | *.xbps | *.xbps.sig2) packages="$packages $path" ;;
         *) indexes="$indexes $path" ;;
     esac
 done

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn the trees written by build.py into native packages.
 
-usage: package.py --trees DIR --out DIR --version VERSION [--release N] --format deb|fedora|opensuse|archlinux|solus [COMPONENT...]
+usage: package.py --trees DIR --out DIR --version VERSION [--release N] --format deb|fedora|opensuse|archlinux|solus|void [COMPONENT...]
 
 A library the distribution has becomes a dependency. The others travel in
 singularity-libraries, in a private folder.
@@ -19,14 +19,15 @@ from datetime import date
 from pathlib import Path
 
 import eopkg
+import xbps
 
 HERE = Path(__file__).resolve().parent
 PRIVATE = "usr/lib/singularity/lib"
 MULTIARCH = "usr/lib/x86_64-linux-gnu"
 LIBDIR = {"deb": MULTIARCH, "fedora": "usr/lib64", "opensuse": "usr/lib64", "archlinux": "usr/lib",
-          "solus": "usr/lib64"}
+          "solus": "usr/lib64", "void": "usr/lib"}
 KIND = {"deb": "deb", "fedora": "rpm", "opensuse": "rpm", "archlinux": "archlinux",
-        "solus": "solus"}
+        "solus": "solus", "void": "void"}
 LIBRARIES = "singularity-libraries"
 # How each distribution names the login rules that every program shares.
 LOGIN = {"deb": "@include common-auth\n@include common-account\n",
@@ -105,7 +106,8 @@ class Packager:
     def own(self, name):
         """A dependency on another package of the same build."""
         return {"deb": f"{name} (>= {self.version})", "rpm": f"{name} >= {self.version}",
-                "archlinux": f"{name}>={self.version}"}.get(self.kind, name)
+                "archlinux": f"{name}>={self.version}",
+                "void": f"{name}>={self.version}_{self.release}"}.get(self.kind, name)
 
     def named(self, name):
         """The name a distribution gives to a service or program."""
@@ -123,8 +125,8 @@ class Packager:
                    for entry in depends | set(about.get("depends", []))}
         for entry in about.get("programs", []):
             depends.update(self.named(entry))
-        # Arch and Solus have no weak dependencies.
-        if self.kind in ("archlinux", "solus"):
+        # Arch, Solus and Void have no weak dependencies.
+        if self.kind in ("archlinux", "solus", "void"):
             for entry in about.get("wants", []):
                 depends.update(self.named(entry))
         weak = {self.own(entry) if entry in ours else entry for entry in recommends}
@@ -137,13 +139,17 @@ class Packager:
                 shutil.copytree(stage / MULTIARCH, stage / LIBDIR[self.format],
                                 symlinks=True, dirs_exist_ok=True)
                 shutil.rmtree(stage / MULTIARCH)
+            extra = HERE / self.format / name
+            if extra.is_dir():
+                shutil.copytree(extra, stage, symlinks=True, dirs_exist_ok=True)
             for rules in stage.glob("etc/pam.d/singularity-lockscreen"):
                 rules.write_text(LOGIN.get(self.format, LOGIN_DEFAULT))
             self.reach(stage)
             contents = [{"src": f"{stage}/", "dst": "/", "type": "tree"}] if any(stage.iterdir()) else []
             contents += [{"src": str(path), "dst": "/" + str(path.relative_to(stage)),
                           "type": "config|noreplace"}
-                         for path in files(stage) if path.relative_to(stage).parts[0] == "etc"]
+                         for path in files(stage) if path.relative_to(stage).parts[0] == "etc"
+                         and path.relative_to(stage).parts[1] != "sv"]
             if len(contents) > 1:
                 contents = self.split(stage, contents[1:])
             config = {
@@ -157,13 +163,18 @@ class Packager:
                 "depends": sorted(depends), "recommends": sorted(weak),
                 "contents": contents,
             }
-            script = HERE / "scripts" / f"{name}.sh"
-            if script.exists():
+            script = next((path for path in (HERE / "scripts" / self.format / f"{name}.sh",
+                                             HERE / "scripts" / f"{name}.sh") if path.exists()), None)
+            if script:
                 config["scripts"] = {"postinstall": str(script)}
             if self.kind == "solus":
                 eopkg.write({**config, "date": self.date, "depends": sorted(
                     (entry, self.release if entry in ours else "") for entry in depends)},
                     stage, self.out)
+                return
+            if self.kind == "void":
+                xbps.write({**config, "depends": sorted(
+                    entry if ">=" in entry else f"{entry}>=0" for entry in depends)}, stage, self.out)
                 return
             description = Path(scratch) / "nfpm.json"
             description.write_text(json.dumps(config))

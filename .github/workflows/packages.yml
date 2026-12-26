@@ -105,7 +105,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        format: [deb, fedora, opensuse, archlinux, solus]
+        format: [deb, fedora, opensuse, archlinux, solus, void]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v6
@@ -117,6 +117,11 @@ jobs:
       - name: Unpack
         run: |
           for archive in parts/*/*.tar.zst; do tar -C / --zstd -xf "$archive" out; done
+      - name: Install the Void tools
+        if: matrix.format == 'void'
+        run: |
+          curl -fsSL https://repo-default.voidlinux.org/static/xbps-static-latest.x86_64-musl.tar.xz | tar -C / -xJ ./usr/bin
+          xbps-create --version
       - name: Package
         run: |
           python3 build/package.py --trees /out --out packages --format ${{ matrix.format }} \
@@ -127,9 +132,14 @@ jobs:
       - name: Index and sign
         env:
           KEY: ${{ secrets.PACKAGES_GPG_KEY }}
+          VOID_KEY: ${{ secrets.PACKAGES_VOID_KEY }}
         run: |
           echo "$KEY" | gpg --batch --import
           key=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr/ { print $10; exit }')
+          if [ ${{ matrix.format }} = void ]; then
+              key=$(mktemp)
+              echo "$VOID_KEY" > "$key"
+          fi
           python3 build/repository.py --format ${{ matrix.format }} --packages packages --key "$key" \
               --base "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/${{ matrix.format }}" \
               --metadata "metadata/${{ matrix.format }}"
