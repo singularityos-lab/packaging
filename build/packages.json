@@ -589,6 +589,13 @@
       "rpm": "at-spi2-core",
       "archlinux": "at-spi2-core",
       "solus": "at-spi2"
+    },
+    "logo": {
+      "deb": [],
+      "rpm": "system-logos",
+      "archlinux": [],
+      "solus": [],
+      "opensuse": "distribution-logos-openSUSE-icons"
     }
   },
   "packages": {
@@ -677,6 +684,7 @@
         "bluetooth",
         "realtime",
         "filesearch",
+        "logo",
         "xresources"
       ]
     },
