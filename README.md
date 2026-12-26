@@ -30,7 +30,7 @@ All packages are for x86-64.
 On Vanilla OS the system is an image, so the desktop comes as one:
 
 ```sh
-sudo abroot rebase ghcr.io/singularityos-lab/vanilla-singularity:main
+pkexec abroot rebase ghcr.io/singularityos-lab/vanilla-singularity:main
 ```
 
 `vanilla/Containerfile` adds the packages above to the image of Vanilla OS.
