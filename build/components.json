@@ -151,7 +151,7 @@
       "-Diride=enabled",
       "-Dprerender=disabled"
     ],
-    "commit": "4635c44da7fdedaee15f895bb328e8d1fd3e263e"
+    "commit": "47d9179f8fc6057d0c43537a023e74efb9a98e25"
   },
   {
     "name": "singularity-wallpapers",
@@ -1430,7 +1430,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "1163083444b010fb4b597b456c1ef642e91c8346",
+    "commit": "c01318f0adcf26bf28e2284907d45557160ffed7",
     "tier": "extra"
   },
   {
@@ -1467,7 +1467,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "7d7349fd2ad5867e0662458a1a755dff981c6d68",
+    "commit": "e7d69a32f9e8cc12fa5d22ce83bc93e28b357aeb",
     "tier": "extra"
   },
   {
