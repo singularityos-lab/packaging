@@ -1,6 +1,12 @@
 FROM ghcr.io/vanilla-os/gnome:latest
 
 ARG IMAGE=singularityos-lab/vanilla-singularity
+LABEL org.opencontainers.image.title="vanilla-singularity" \
+      org.opencontainers.image.description="Vanilla OS with Singularity Desktop" \
+      org.opencontainers.image.source="https://github.com/singularityos-lab/packaging" \
+      org.opencontainers.image.url="https://github.com/singularityos-lab/packaging" \
+      org.opencontainers.image.revision="" \
+      org.opencontainers.image.version="main"
 ENV DEBIAN_FRONTEND=noninteractive
 
 COPY repository/install.sh /install.sh
