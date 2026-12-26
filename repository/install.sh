@@ -8,6 +8,7 @@ fetch() { curl -fsSL "$1" -o "$2"; }
 . /etc/os-release
 case " $ID ${ID_LIKE:-} " in
     *" solus "*)
+        export PYTHONIOENCODING=utf-8
         eopkg add-repo Singularity "$packages/solus/eopkg-index.xml.xz"
         eopkg install -y singularity-desktop
         ;;

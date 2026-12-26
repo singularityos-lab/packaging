@@ -221,6 +221,7 @@ class Packager:
                                if item.get("tier") in about["group"]}
                 else:
                     continue
+                members -= set(about.get("without", {}).get(self.format, []))
                 self.package(name, Path(empty), members & self.shipped)
 
 

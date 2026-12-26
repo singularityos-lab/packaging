@@ -78,7 +78,7 @@ class Repository:
     def solus(self):
         root = ElementTree.Element("PISI")
         about = eopkg.add(root, "Distribution")
-        for tag, text in (("SourceName", "Singularity"), ("Version", "1"),
+        for tag, text in (("SourceName", "Solus"), ("Version", "1"),
                           ("Description", "Singularity desktop"), ("Type", "main"),
                           ("BinaryName", "Singularity")):
             eopkg.add(about, tag, text)

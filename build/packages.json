@@ -607,6 +607,11 @@
     "singularity-core": {
       "description": "Singularity desktop without applications",
       "group": "system",
+      "without": {
+        "solus": [
+          "singularity-greeter"
+        ]
+      },
       "members": [
         "singularity-shell",
         "singularity-session",

@@ -14,6 +14,9 @@ The script adds the repository for your distribution and installs the
 Log out, or restart, and pick Singularity in the login screen. A system without a
 login screen gets the one of Singularity.
 
+On Solus every login screen excludes the others, so `singularity-greeter` stays a
+separate package there.
+
 | Distribution | Repository |
 | --- | --- |
 | Debian 13, Ubuntu 25.10 and later | `deb` |
