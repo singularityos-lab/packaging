@@ -116,6 +116,9 @@ class Packager:
     def package(self, name, tree, depends, recommends=()):
         about = CATALOG["packages"].get(name, {})
         ours = CATALOG["packages"].keys() | self.shipped | {LIBRARIES}
+        unknown = set(about.get("depends", [])) - ours
+        if unknown:
+            raise SystemExit(f"{name} depends on {', '.join(sorted(unknown))}, which is not packaged here")
         depends = {self.own(entry) if entry in ours else entry
                    for entry in depends | set(about.get("depends", []))}
         for entry in about.get("programs", []):
