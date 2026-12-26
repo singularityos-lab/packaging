@@ -136,7 +136,7 @@
   {
     "name": "singularity-desktop-data",
     "repo": "singularity-desktop",
-    "commit": "2785dfb8a15a08d363bb8d50ca6179a7f72a2138"
+    "commit": "4b5ba7a31f306e6efc254ff6ca997ca107b8cb5c"
   },
   {
     "name": "singularity-splash",
