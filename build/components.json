@@ -17,8 +17,8 @@
     "name": "singularity-toolkit",
     "kind": "toolkit",
     "repos": {
-      "sit": "d3025e2d3ae96448939d8fac60c2d6877d83a652",
-      "libsinty": "d96a4cbd3344945e87b568a08f9da84331b969e3",
+      "sit": "0ba02b6e94c28871a06c33b8014bcda27a8b6eea",
+      "libsinty": "062c783969ab31060f7062d40a03c36a11ff25a0",
       "singularity-draw": "956951de5ea6efaeb9a80394b804740a9c49b948"
     },
     "packages": [
@@ -111,7 +111,7 @@
         "install": "usr/bin/singularity-recorder"
       }
     ],
-    "commit": "f9149c11efa8e95247688cd6dc9a931352d78fdb"
+    "commit": "c38845c6b5cec527076133fa03cd9fa08f5eca7e"
   },
   {
     "name": "singularity-plugins",
@@ -928,7 +928,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "0a67991ad961b50d8a4e2ead654495de6d478a0a",
+    "commit": "396481ce29c8d56d74cd06a242b3e457c30c6ff0",
     "tier": "core"
   },
   {
@@ -1139,7 +1139,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "b1369f93adc402c55d15d5a94787cb229f29a86c",
+    "commit": "48d2556e873291fdb91ddae18337398c6ae280b1",
     "tier": "extra"
   },
   {
