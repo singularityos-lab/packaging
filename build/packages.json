@@ -618,17 +618,29 @@
       ],
       "archlinux": [
         "mesa",
-        "vulkan-swrast"
+        "vulkan-intel",
+        "vulkan-nouveau",
+        "vulkan-radeon",
+        "vulkan-swrast",
+        "vulkan-virtio"
       ],
       "solus": [
         "mesalib"
       ],
       "opensuse": [
-        "Mesa-dri"
+        "Mesa-dri",
+        "libvulkan_intel",
+        "libvulkan_lvp",
+        "libvulkan_nouveau",
+        "libvulkan_radeon",
+        "libvulkan_virtio"
       ],
       "void": [
         "mesa-dri",
-        "mesa-vulkan-lavapipe"
+        "mesa-vulkan-intel",
+        "mesa-vulkan-lavapipe",
+        "mesa-vulkan-nouveau",
+        "mesa-vulkan-radeon"
       ]
     },
     "session": {
