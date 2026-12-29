@@ -11,15 +11,15 @@
     "kind": "commands",
     "repo": "iride",
     "development": true,
-    "commit": "92f1aed35d526a28bb636f93f7dbb6635c0ef05b"
+    "commit": "f3ad2816991630361e6c2688f9b4f656ec0cdbb5"
   },
   {
     "name": "singularity-toolkit",
     "kind": "toolkit",
     "repos": {
-      "sit": "c537de863e62203fcd23c60ab70af9e6e04900ab",
-      "libsinty": "d1226767d82d4b609a6fbd98eb0b77b91b42a191",
-      "singularity-draw": "af48f4656f887608bb08943a445254de6404894c"
+      "sit": "856af4f8dde2c53db4e88fe940d8588f7dfd03ff",
+      "libsinty": "f4aa87614a2c04c050525d3b618f049cba27cff6",
+      "singularity-draw": "df7515fe2a1423abf19ead79db584b8f909f4f75"
     },
     "packages": [
       [
@@ -111,7 +111,7 @@
         "install": "usr/bin/singularity-recorder"
       }
     ],
-    "commit": "d896b6a3a00751dd9b0a43e992941541ec8eb391"
+    "commit": "e47ca98841797a4d399b03cc51d8d087dc249a47"
   },
   {
     "name": "singularity-plugins",
@@ -143,13 +143,13 @@
   {
     "name": "singularity-desktop-data",
     "repo": "singularity-desktop",
-    "commit": "2bab459fd2a4e2e22f0cb35b8579e14688c4c6fc"
+    "commit": "708ca5ff6579addab75671757dbb299eebb25c35"
   },
   {
     "name": "singularity-splash",
     "repo": "singularity-desktop",
     "folder": "subprojects/singularity-splash",
-    "commit": "2bab459fd2a4e2e22f0cb35b8579e14688c4c6fc"
+    "commit": "708ca5ff6579addab75671757dbb299eebb25c35"
   },
   {
     "name": "singularity-themes",
@@ -315,7 +315,7 @@
         "option": "foundation_binary"
       }
     ],
-    "commit": "6a95ed4e4a6c78c0bf3e0348c94345ac540359a5"
+    "commit": "3806b45e50441bb5ef0eafe411de3aba59b2dd0f"
   },
   {
     "name": "singularity-nearby",
@@ -373,7 +373,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "d0dae1842039e6dab191631b6b394726b05a9ed3",
+    "commit": "4ba3827c130df8e58439cf561417396e3a70922b",
     "tier": "essential"
   },
   {
@@ -552,7 +552,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "5ee7628868886eb4e9357d6289fb9ead117e53d5",
+    "commit": "7bee2e403b05adf0495a91196024010df71a050c",
     "tier": "core"
   },
   {
@@ -573,7 +573,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "49fa2a10856c08a8f01917e3595e5b5d9ee17e8a",
+    "commit": "f46cea84ea004688a1807649b72847fdf9797b3c",
     "tier": "core"
   },
   {
@@ -633,7 +633,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "834afe34a23fbae22c3f28d8b3943f032a743f4b",
+    "commit": "fdfd1488bb457f1bc4b8c5bead1bd217fdd8aca1",
     "tier": "core"
   },
   {
@@ -680,7 +680,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "a9210acbd3bf28e5e8762ac96558e37dcef3380d",
+    "commit": "2ddb6324e03800e259146686ea3193a8fb69a91d",
     "tier": "core"
   },
   {
@@ -1139,7 +1139,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "e76baa6fc3e911ec2d92e82f8ca8b23c2d70427b",
+    "commit": "3bcbc532d9bd9a4ecdf326555bdc0df572189f72",
     "tier": "extra"
   },
   {
@@ -1381,7 +1381,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "af48f4656f887608bb08943a445254de6404894c",
+    "commit": "df7515fe2a1423abf19ead79db584b8f909f4f75",
     "tier": "extra"
   },
   {
