@@ -18,7 +18,7 @@
     "kind": "toolkit",
     "repos": {
       "sit": "c537de863e62203fcd23c60ab70af9e6e04900ab",
-      "libsinty": "c599a19cf09ca5a954a96f004fa190fe6396fd48",
+      "libsinty": "3c3ac2aca605bdf79d973fb3a550f887cea1b787",
       "singularity-draw": "88797b1422914def251d4e71235043d87452f2f1"
     },
     "packages": [
@@ -65,7 +65,7 @@
     "options": [
       "-Dicc=enabled"
     ],
-    "commit": "4ac08b41fb705a56a6a5324ad8310e289eab430b"
+    "commit": "bb4e66a5f37335a84e70dbc924bace78ae2653c1"
   },
   {
     "name": "singularity-shell",
@@ -111,7 +111,7 @@
         "install": "usr/bin/singularity-recorder"
       }
     ],
-    "commit": "519fc838ca8379b621b345ab28da9fd7a2f58ded"
+    "commit": "6187db5772bd94c227dd7290e2f5bbcd28b5f214"
   },
   {
     "name": "singularity-plugins",
