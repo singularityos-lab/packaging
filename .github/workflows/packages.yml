@@ -30,8 +30,15 @@ jobs:
     outputs:
       name: ${{ steps.name.outputs.name }}
       parts: ${{ steps.parts.outputs.parts }}
+      version: ${{ steps.release.outputs.version }}
+      number: ${{ steps.release.outputs.number }}
     steps:
       - uses: actions/checkout@v5
+      - name: Read the release and its changelog
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 build/release.py ${{ inputs.run && '--again' || '' }} >> "$GITHUB_OUTPUT"
       - id: name
         run: echo "name=ghcr.io/${GITHUB_REPOSITORY}/build:${{ hashFiles('build/Containerfile') }}" >> "$GITHUB_OUTPUT"
       - id: parts
@@ -125,7 +132,8 @@ jobs:
       - name: Package
         run: |
           python3 build/package.py --trees /out --out packages --format ${{ matrix.format }} \
-              --version "$(date -u +%Y.%m.%d)" --release ${{ github.run_number }}
+              --version ${{ needs.image.outputs.version }} \
+              --release ${{ matrix.format == 'solus' && needs.image.outputs.number || 1 }}
       - name: Install the Arch tools
         if: matrix.format == 'archlinux'
         run: apt-get update -qq && apt-get install -y --no-install-recommends libarchive-tools makepkg
