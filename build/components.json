@@ -17,8 +17,8 @@
     "name": "singularity-toolkit",
     "kind": "toolkit",
     "repos": {
-      "sit": "bf3faf163b1c829918ac63730b26725601080619",
-      "libsinty": "951108c29731f27e94f52d13b7634c1e38455c95",
+      "sit": "7349544b625b604854090d9936288016498a511c",
+      "libsinty": "2388d5560cb5898467304f1c332cb5c49ca127e0",
       "singularity-draw": "df7515fe2a1423abf19ead79db584b8f909f4f75"
     },
     "packages": [
@@ -65,7 +65,7 @@
     "options": [
       "-Dicc=enabled"
     ],
-    "commit": "4994f08702468dc0e76b72d949bae1a9edf9db63"
+    "commit": "1760fd3f4608495c6310dd5d6d4f53f3f4f02d21"
   },
   {
     "name": "singularity-shell",
@@ -111,7 +111,7 @@
         "install": "usr/bin/singularity-recorder"
       }
     ],
-    "commit": "31b2d14b84b6da14ffa2242a60060d0c47b81cd6"
+    "commit": "62a84a517c3b4d587073be2c1aef19c849735920"
   },
   {
     "name": "singularity-plugins",
@@ -143,13 +143,13 @@
   {
     "name": "singularity-desktop-data",
     "repo": "singularity-desktop",
-    "commit": "9eb26911abe057e53cec22bdc61e0bc9e9af3b9a"
+    "commit": "aa5584739b8cb264b946a01b8e1a1e3d0dec63da"
   },
   {
     "name": "singularity-splash",
     "repo": "singularity-desktop",
     "folder": "subprojects/singularity-splash",
-    "commit": "9eb26911abe057e53cec22bdc61e0bc9e9af3b9a"
+    "commit": "aa5584739b8cb264b946a01b8e1a1e3d0dec63da"
   },
   {
     "name": "singularity-themes",
@@ -357,7 +357,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "b8a9dab5d7c016cb07262726f78b9c5ae0dcfa9d",
+    "commit": "e714d7071660433aa77df67b0e4f5855680df53d",
     "tier": "essential"
   },
   {
@@ -378,7 +378,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "4ba3827c130df8e58439cf561417396e3a70922b",
+    "commit": "b0adfec363de16ff382d835fe29c0de8d7641aad",
     "tier": "essential"
   },
   {
@@ -415,7 +415,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "dcddc5d1c13d8803e37f81e13463d5357eb0d8b4",
+    "commit": "fe97f049c5ddbe01516bcfb47055690c23af3216",
     "tier": "essential"
   },
   {
@@ -536,7 +536,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "764510f01376479e21b227b2bcde17fbaa034a9b",
+    "commit": "6820acc1158bc00be9ad563721ee97e7d3cb7bc9",
     "tier": "core"
   },
   {
