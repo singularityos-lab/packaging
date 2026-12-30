@@ -17,8 +17,8 @@
     "name": "singularity-toolkit",
     "kind": "toolkit",
     "repos": {
-      "sit": "75aa6104c474f71b45f25c63511487879d981d8b",
-      "libsinty": "62f35f3b170d9f6cdd033dc2b48d85f63fbe059e",
+      "sit": "9ada2832bdfe2c9a3ead8ae6c85088dcfc6303c1",
+      "libsinty": "6a0010e7fdd98f75bbfff66566a30cb753195243",
       "singularity-draw": "df7515fe2a1423abf19ead79db584b8f909f4f75"
     },
     "packages": [
@@ -143,13 +143,13 @@
   {
     "name": "singularity-desktop-data",
     "repo": "singularity-desktop",
-    "commit": "57d777ee59831f995fe12f0fcb115ecdd2b11d39"
+    "commit": "786abc4754c4675c590b31607f8350ee4e5fcd1c"
   },
   {
     "name": "singularity-splash",
     "repo": "singularity-desktop",
     "folder": "subprojects/singularity-splash",
-    "commit": "57d777ee59831f995fe12f0fcb115ecdd2b11d39"
+    "commit": "786abc4754c4675c590b31607f8350ee4e5fcd1c"
   },
   {
     "name": "singularity-themes",
