@@ -17,8 +17,8 @@
     "name": "singularity-toolkit",
     "kind": "toolkit",
     "repos": {
-      "sit": "519b5ef4bae54f1bfc7a57ab1eef38955c559ec1",
-      "libsinty": "2d7bdc5879408272f6203f9e0e72e9eef4818238",
+      "sit": "bf3faf163b1c829918ac63730b26725601080619",
+      "libsinty": "951108c29731f27e94f52d13b7634c1e38455c95",
       "singularity-draw": "df7515fe2a1423abf19ead79db584b8f909f4f75"
     },
     "packages": [
@@ -111,7 +111,7 @@
         "install": "usr/bin/singularity-recorder"
       }
     ],
-    "commit": "123ccda477f97852cca6cafd52e9f55bb0e8ff36"
+    "commit": "31b2d14b84b6da14ffa2242a60060d0c47b81cd6"
   },
   {
     "name": "singularity-plugins",
@@ -133,7 +133,7 @@
         "install": "usr/bin/singularity-session"
       }
     ],
-    "commit": "08546da641fc9713e0ec68467171a5c991e5aba1"
+    "commit": "8bf332ad20ee1e6d1e7478cd04a14ae428ee4eb8"
   },
   {
     "name": "singularity-greeter",
@@ -143,13 +143,13 @@
   {
     "name": "singularity-desktop-data",
     "repo": "singularity-desktop",
-    "commit": "2d95a66aae3aa1f03ef28d8f7a2be219067ca3d4"
+    "commit": "9eb26911abe057e53cec22bdc61e0bc9e9af3b9a"
   },
   {
     "name": "singularity-splash",
     "repo": "singularity-desktop",
     "folder": "subprojects/singularity-splash",
-    "commit": "2d95a66aae3aa1f03ef28d8f7a2be219067ca3d4"
+    "commit": "9eb26911abe057e53cec22bdc61e0bc9e9af3b9a"
   },
   {
     "name": "singularity-themes",
@@ -196,7 +196,7 @@
         "install": "usr/libexec/sinty-hostnamed"
       }
     ],
-    "commit": "08b3122cd839092f4dbf74ce50805a92346864f5"
+    "commit": "8f129bd90eb4dff7699a2f1879d8a18e7b84b469"
   },
   {
     "name": "sinty-locale",
@@ -209,7 +209,7 @@
         "install": "usr/libexec/sinty-localed"
       }
     ],
-    "commit": "465c4215d43ffac46826a0c6cf53b9d94a90cfb8"
+    "commit": "fcadd46c647d0f5b754f0c8b1517eef93a1efe3f"
   },
   {
     "name": "sinty-timedate",
@@ -222,7 +222,7 @@
         "install": "usr/libexec/sinty-timedated"
       }
     ],
-    "commit": "88fd68056f86086fb8115b9551ed6f6cb47067d3"
+    "commit": "596fad153ca28ed1883a946d9190cc6902cde722"
   },
   {
     "name": "sinty-speechd",
@@ -240,7 +240,7 @@
         "option": "foundation_binary"
       }
     ],
-    "commit": "6fd3099aa542258b47f6b9edbbc999118cb0e69d"
+    "commit": "cea461913e01268fb14c6ed602cc4f679124ee8f"
   },
   {
     "name": "singularity-gestures",
