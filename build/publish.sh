@@ -29,10 +29,20 @@ again() {
     breathe
     "$@"
 }
+# A failed request can still have removed its file, so each round reads the list again. What is left after the last
+# round goes with the next build.
 if [ -n "$prune" ]; then
-    names=$(again gh release view "$format" --json assets --jq '.assets[].name')
-    for name in $names; do
-        [ -e "$folder/$name" ] || again gh release delete-asset "$format" "$name" --yes
+    for round in 1 2 3; do
+        names=$(again gh release view "$format" --json assets --jq '.assets[].name')
+        left=0
+        for name in $names; do
+            [ -e "$folder/$name" ] && continue
+            breathe
+            gh release delete-asset "$format" "$name" --yes || left=$((left + 1))
+        done
+        [ "$left" -gt 0 ] || exit 0
+        echo "round $round: $left files of earlier builds not removed"
+        sleep 30
     done
     exit 0
 fi
