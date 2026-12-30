@@ -17,8 +17,8 @@
     "name": "singularity-toolkit",
     "kind": "toolkit",
     "repos": {
-      "sit": "7349544b625b604854090d9936288016498a511c",
-      "libsinty": "2388d5560cb5898467304f1c332cb5c49ca127e0",
+      "sit": "75aa6104c474f71b45f25c63511487879d981d8b",
+      "libsinty": "62f35f3b170d9f6cdd033dc2b48d85f63fbe059e",
       "singularity-draw": "df7515fe2a1423abf19ead79db584b8f909f4f75"
     },
     "packages": [
@@ -111,7 +111,7 @@
         "install": "usr/bin/singularity-recorder"
       }
     ],
-    "commit": "62a84a517c3b4d587073be2c1aef19c849735920"
+    "commit": "c9f55c6accee9020fb477ae6c23ad1f2a896b7ec"
   },
   {
     "name": "singularity-plugins",
@@ -143,13 +143,13 @@
   {
     "name": "singularity-desktop-data",
     "repo": "singularity-desktop",
-    "commit": "aa5584739b8cb264b946a01b8e1a1e3d0dec63da"
+    "commit": "57d777ee59831f995fe12f0fcb115ecdd2b11d39"
   },
   {
     "name": "singularity-splash",
     "repo": "singularity-desktop",
     "folder": "subprojects/singularity-splash",
-    "commit": "aa5584739b8cb264b946a01b8e1a1e3d0dec63da"
+    "commit": "57d777ee59831f995fe12f0fcb115ecdd2b11d39"
   },
   {
     "name": "singularity-themes",
@@ -415,7 +415,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "fe97f049c5ddbe01516bcfb47055690c23af3216",
+    "commit": "6831fd24bf3f2eb3796d6cafe60cba74290e4ea6",
     "tier": "essential"
   },
   {

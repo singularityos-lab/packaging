@@ -166,6 +166,12 @@ class Builder:
         shutil.copytree(trees["sit"] / "foundation/sit/icons", icons)
         shutil.copytree(trees["libsinty"] / "data", stage / "usr/share/singularity",
                         dirs_exist_ok=True)
+        for folder, domain in ((trees["libsinty"] / "po", "libsingularity"),
+                               (trees["sit"] / "foundation/sit/po", "sit1")):
+            for catalogue in sorted(folder.glob("*.po")):
+                target = stage / "usr/share/locale" / catalogue.stem / "LC_MESSAGES"
+                target.mkdir(parents=True, exist_ok=True)
+                run("msgfmt", "-o", target / f"{domain}.mo", catalogue)
 
     def meson(self, item, tree, stage, options):
         build = self.work / "build" / item["name"]
