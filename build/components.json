@@ -18,7 +18,7 @@
     "kind": "toolkit",
     "repos": {
       "sit": "9ada2832bdfe2c9a3ead8ae6c85088dcfc6303c1",
-      "libsinty": "e6f5def69ed00311b279476eedce2f9e43659ae5",
+      "libsinty": "bb56dd6faa48df12c5501a0a4251daa3ef31769b",
       "singularity-draw": "df7515fe2a1423abf19ead79db584b8f909f4f75"
     },
     "packages": [
@@ -143,13 +143,13 @@
   {
     "name": "singularity-desktop-data",
     "repo": "singularity-desktop",
-    "commit": "58f77aeffde4f96aed33581a97bf0c4c7543e885"
+    "commit": "2508df47c82f8491e10d6cee73132b8f5b314659"
   },
   {
     "name": "singularity-splash",
     "repo": "singularity-desktop",
     "folder": "subprojects/singularity-splash",
-    "commit": "58f77aeffde4f96aed33581a97bf0c4c7543e885"
+    "commit": "2508df47c82f8491e10d6cee73132b8f5b314659"
   },
   {
     "name": "singularity-themes",
@@ -378,7 +378,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "53d462a0d3926aa2d69bee221506f1cb421a6125",
+    "commit": "ab33eb589e0217787932221b8bda513f0d1fa2c4",
     "tier": "essential"
   },
   {
@@ -1233,7 +1233,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "e06c5633c92b3ab4372ef0379b32e0800fc7a2e1",
+    "commit": "38eb85922f1d5781fecfd90983e64d5a9650a5f1",
     "tier": "extra"
   },
   {
@@ -1434,7 +1434,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "b329fde45648568cebe88bfd6a5f17c445c67ca8",
+    "commit": "6a9781fe8bf1b6fc651000fce8a04312848a39f0",
     "tier": "extra"
   },
   {
