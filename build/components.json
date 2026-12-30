@@ -18,7 +18,7 @@
     "kind": "toolkit",
     "repos": {
       "sit": "519b5ef4bae54f1bfc7a57ab1eef38955c559ec1",
-      "libsinty": "d07b37bb035e5675df07d1e9935d44b94ee9698d",
+      "libsinty": "2d7bdc5879408272f6203f9e0e72e9eef4818238",
       "singularity-draw": "df7515fe2a1423abf19ead79db584b8f909f4f75"
     },
     "packages": [
@@ -143,13 +143,13 @@
   {
     "name": "singularity-desktop-data",
     "repo": "singularity-desktop",
-    "commit": "4314cf24ae7d38037bae6181e11ed52d0009fad2"
+    "commit": "2d95a66aae3aa1f03ef28d8f7a2be219067ca3d4"
   },
   {
     "name": "singularity-splash",
     "repo": "singularity-desktop",
     "folder": "subprojects/singularity-splash",
-    "commit": "4314cf24ae7d38037bae6181e11ed52d0009fad2"
+    "commit": "2d95a66aae3aa1f03ef28d8f7a2be219067ca3d4"
   },
   {
     "name": "singularity-themes",
@@ -261,9 +261,14 @@
         "folder": "singularity-polkit-auth-helper",
         "output": "singularity-polkit-auth-helper",
         "option": "foundation_helper"
+      },
+      {
+        "folder": "cpak-ui-sinty",
+        "output": "cpak-ui-sinty",
+        "option": "foundation_cpak_ui"
       }
     ],
-    "commit": "fca37d14de35b02eeb23b5a155a4cde1d0477c12"
+    "commit": "45931d7ab86fdad364d58f463a7f3b5504187ecb"
   },
   {
     "name": "singularity-keyring",
