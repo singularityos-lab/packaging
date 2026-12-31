@@ -111,13 +111,13 @@
         "install": "usr/bin/singularity-recorder"
       }
     ],
-    "commit": "21816a9c922b164ed96fc422bf5814db30b97574"
+    "commit": "e56445695d0ba7b942137cfa3b9e8e10579d889b"
   },
   {
     "name": "singularity-plugins",
     "kind": "commands",
     "repo": "singularity-plugins",
-    "commit": "37e0f3f6da7c990990ee243ee2ea975fda3e2d0b"
+    "commit": "d7d6c2fea6fc0ec1bc2b8df679f8f1dd2d0eeba7"
   },
   {
     "name": "singularity-session",
@@ -143,13 +143,13 @@
   {
     "name": "singularity-desktop-data",
     "repo": "singularity-desktop",
-    "commit": "f7882271a551dbb4b1f08a93f9fff9cbb29b9ef2"
+    "commit": "239d08d1ed41627f30a983d4b470cc5cfbd18a63"
   },
   {
     "name": "singularity-splash",
     "repo": "singularity-desktop",
     "folder": "subprojects/singularity-splash",
-    "commit": "f7882271a551dbb4b1f08a93f9fff9cbb29b9ef2"
+    "commit": "239d08d1ed41627f30a983d4b470cc5cfbd18a63"
   },
   {
     "name": "singularity-themes",
