@@ -17,9 +17,9 @@
     "name": "singularity-toolkit",
     "kind": "toolkit",
     "repos": {
-      "sit": "19cbac73d000482ddba0a9373f6aacc040e7538d",
-      "libsinty": "c10379cfacc6818cfcb45905dd6f72d494968a37",
-      "singularity-draw": "843db96a48a9537242453f7b0ac87f3ed7ca0572"
+      "sit": "7b3b4693043e09de107a4306ab508423ab529165",
+      "libsinty": "16603caaa906fe4259dc7c0bb57851acd0279aa6",
+      "singularity-draw": "533bbeac77666a013debd02efe432100aacb1eb0"
     },
     "packages": [
       [
@@ -56,7 +56,7 @@
     "name": "singularity-loginui",
     "repo": "singularity-loginui",
     "development": true,
-    "commit": "f73b049ed6615956bbb664fcd8b9e8b873980d6d"
+    "commit": "1c63a83ddfcd73ba6ab447408021f99ecc3d5009"
   },
   {
     "name": "sinty-compositor",
@@ -111,7 +111,7 @@
         "install": "usr/bin/singularity-recorder"
       }
     ],
-    "commit": "d35ea5124640268580dfb70dab8d0f8a118f6ebb"
+    "commit": "f0f7d165a6ae9861182ce968ecc13be32f1d47e4"
   },
   {
     "name": "singularity-plugins",
@@ -138,18 +138,18 @@
   {
     "name": "singularity-greeter",
     "repo": "singularity-greeter",
-    "commit": "023c421ae7b1fba190d31b072de6edb880dda98e"
+    "commit": "2c70d7ebf2fdba29a8ec7693615507605f3216ca"
   },
   {
     "name": "singularity-desktop-data",
     "repo": "singularity-desktop",
-    "commit": "8acb09838d70704dabd4ce082743b917f5ab1fb3"
+    "commit": "87a8bf22ce82ebd26939bd55f093f13ed74b95da"
   },
   {
     "name": "singularity-splash",
     "repo": "singularity-desktop",
     "folder": "subprojects/singularity-splash",
-    "commit": "8acb09838d70704dabd4ce082743b917f5ab1fb3"
+    "commit": "87a8bf22ce82ebd26939bd55f093f13ed74b95da"
   },
   {
     "name": "singularity-themes",
@@ -183,7 +183,7 @@
       }
     ],
     "folder_option": "foundation_binaries",
-    "commit": "0162dcfe08030a32338436d8ae7e18eac3aee486"
+    "commit": "65bd8c1a04af98df045203216dc277b036f58cf8"
   },
   {
     "name": "sinty-hostname",
@@ -240,7 +240,7 @@
         "option": "foundation_binary"
       }
     ],
-    "commit": "cea461913e01268fb14c6ed602cc4f679124ee8f"
+    "commit": "0b0e7c1edcdff3038a24a1e649d024fed1ca5d3b"
   },
   {
     "name": "singularity-gestures",
@@ -268,7 +268,7 @@
         "option": "foundation_cpak_ui"
       }
     ],
-    "commit": "45931d7ab86fdad364d58f463a7f3b5504187ecb"
+    "commit": "0c9090414a02ff329ee0b3f2c7b2027698c5a549"
   },
   {
     "name": "singularity-keyring",
@@ -285,7 +285,7 @@
       "-Dpam_dir=/usr/lib/x86_64-linux-gnu/security",
       "-Dservice_dir=/usr/share/singularity/services"
     ],
-    "commit": "a4cdbdb9d426fdd0b98dbbd11651bcf56bb97920"
+    "commit": "5dd06dec7fb8cb6c44f3452ac3c65ac266e8cbbd"
   },
   {
     "name": "singularity-accounts",
@@ -638,7 +638,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "9712c293babeba948ab02ebb6231981642c0147f",
+    "commit": "ba38087a70d6c72eae8d46a484c3e9e8c8a9de6f",
     "tier": "core"
   },
   {
@@ -1086,7 +1086,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "a8c71dc4d2258992685ea79802d9d10902d715b7",
+    "commit": "b878f3e9ffbe72d8161b3cd70eef895023bb3c26",
     "tier": "extra"
   },
   {
@@ -1144,7 +1144,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "3759afde26d951711034b6ace2132c278aaec3c7",
+    "commit": "44edb3eb4b2da40e8a835c9c1b6fa16d58bf6f22",
     "tier": "extra"
   },
   {
@@ -1386,7 +1386,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "843db96a48a9537242453f7b0ac87f3ed7ca0572",
+    "commit": "533bbeac77666a013debd02efe432100aacb1eb0",
     "tier": "extra"
   },
   {
@@ -1581,7 +1581,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "725c2a8fa0d364d14807b601124f0eda189950f7",
+    "commit": "178d41a1f5de68e98e4d60376dbda6ccd1397575",
     "tier": "extra"
   },
   {

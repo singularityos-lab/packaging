@@ -798,6 +798,7 @@
       "description": "Panel, dock, overview, settings and lock screen of the Sinty Desktop",
       "depends": [
         "singularity-desktop-data",
+        "singularity-loginui",
         "singularity-themes",
         "singularity-plugins"
       ],
@@ -836,6 +837,7 @@
     "singularity-greeter": {
       "description": "Login screen of the Sinty Desktop",
       "depends": [
+        "singularity-loginui",
         "singularity-session"
       ],
       "programs": [
