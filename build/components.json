@@ -17,8 +17,8 @@
     "name": "singularity-toolkit",
     "kind": "toolkit",
     "repos": {
-      "sit": "6734127b532f66d3d1de70126af06b47710c1bec",
-      "libsinty": "6621098227096a031ccf9953c054959b1a17cb7b",
+      "sit": "5cef50636c1a8c8a6d74af2c3f062a2c783135b2",
+      "libsinty": "ab5fd2373f98454edf1d884bebe23ee4daf0f466",
       "singularity-draw": "533bbeac77666a013debd02efe432100aacb1eb0"
     },
     "packages": [
@@ -65,7 +65,7 @@
     "options": [
       "-Dicc=enabled"
     ],
-    "commit": "1760fd3f4608495c6310dd5d6d4f53f3f4f02d21"
+    "commit": "5d0077ecc1c8b2c6f4d169e7169e085f1410f5d7"
   },
   {
     "name": "singularity-shell",
@@ -111,7 +111,7 @@
         "install": "usr/bin/singularity-recorder"
       }
     ],
-    "commit": "a0f88bd261994367158ee9063209267d2cd86e2a"
+    "commit": "a0892b7c2d2a514c36261fd29584d11a39b58ce4"
   },
   {
     "name": "singularity-plugins",
@@ -143,13 +143,13 @@
   {
     "name": "singularity-desktop-data",
     "repo": "singularity-desktop",
-    "commit": "87e01faf5a4c065df36619a12df01e43183b7089"
+    "commit": "54d85d96a4760b511fbd0a7e0357b5866b31003a"
   },
   {
     "name": "singularity-splash",
     "repo": "singularity-desktop",
     "folder": "subprojects/singularity-splash",
-    "commit": "87e01faf5a4c065df36619a12df01e43183b7089"
+    "commit": "54d85d96a4760b511fbd0a7e0357b5866b31003a"
   },
   {
     "name": "singularity-themes",
@@ -158,7 +158,7 @@
       "-Diride=enabled",
       "-Dprerender=disabled"
     ],
-    "commit": "9aaf93b43f0688a474a4f866aeffa1a654da1f11"
+    "commit": "9c7f8b3670de893ea13a4cb0c3865a0a1e17a40e"
   },
   {
     "name": "singularity-wallpapers",
@@ -183,7 +183,7 @@
       }
     ],
     "folder_option": "foundation_binaries",
-    "commit": "65bd8c1a04af98df045203216dc277b036f58cf8"
+    "commit": "b508a013f0180dd62d71487195a89370691817c8"
   },
   {
     "name": "sinty-hostname",
@@ -357,7 +357,7 @@
     "options": [
       "-Diride=enabled"
     ],
-    "commit": "34a043cbfb3c3950b9bdba7fac6ce92a9207d31d",
+    "commit": "3e4b076a4f863f3167ef1f055ade93097be6b102",
     "tier": "essential"
   },
   {
